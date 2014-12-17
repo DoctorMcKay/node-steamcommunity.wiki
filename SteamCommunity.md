@@ -1,0 +1,49 @@
+`node-steamcommunity` is split into multiple "classes" for simplicity's sake. This page lists all methods and properties available from the root of the module.
+
+You must first instantiate an instance of `node-steamcommunity`. Example:
+
+```js
+var SteamCommunity = require('steamcommunity');
+var community = new SteamCommunity();
+```
+
+# Properties
+
+## steamID
+
+Contains our SteamID (as a `SteamID` object) if we're logged in.
+
+# Methods
+
+## login(details, callback)
+- `details` - An object containing our login details (see below)
+- `callback` - A function which will be called once we're logged in
+
+The structure of `details` is as follows:
+
+```js
+{
+    "accountName": "your Steam account name",
+    "password": "your Steam password",
+    "steamID": new SteamCommunity.SteamID('your SteamID'), // only required if logging in with a Steam Guard authorization
+    "sentry": "your Steam Guard sentry value", // only required if logging in with a Steam Guard authorization
+    "authCode": "your Steam Guard email code" // only required if logging in with a new email auth code
+}
+```
+
+If your account is protected by Steam Guard and you don't have a `sentry` value, simply login with only your `accountName` and `password`, and Steam will email you a new code. Then login again and specify that `authCode`. You'll get your `steamID` and `sentry` values in the `callback`.
+
+The parameters passed to the `callback` are as follows:
+- `err` - If an error occurred, this is a string explaining the error. If your login failed due to Steam Guard, this value is `SteamGuard`.
+- `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
+- `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
+- `steamguard` - If your account is protected by Steam Guard, this is an object containing your `steamID` (as an object) and `sentry` (as a string). To login with this Steam Guard authorization in the future, save these values in a file or a database or something. You can convert the `SteamID` object to a string by calling its `toString()` method, which will return your SteamID as a 64-bit unsigned integer (represented as a string). This value can be passed to the `SteamID` constructor to get it as an object again.
+
+## setCookies(cookies)
+- `cookies` - An array of cookies (as `name=value` pair strings)
+
+Use this to resume a previous session or to use a session that was negotiated elsewhere (using [node-steam](https://github.com/seishun/node-steam), for instance).
+
+## getSessionID()
+
+Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
