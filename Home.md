@@ -1,0 +1,1 @@
+`node-steamcommunity` is a Node.js module that's designed to interact very simply with the [steamcommunity.com website](https://steamcommunity.com).
