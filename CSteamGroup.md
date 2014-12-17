@@ -47,24 +47,24 @@ Retrieves a list of all users in this group. For large groups this could around 
 - `err` - If an error occurred, this tells you what happened
 - `members` - An array of `SteamID` objects
 
-### join(callback)
+### join([callback])
 - `callback` - Called when the request completes
 
 Joins the group. The `callback` just gets an optional `err`.
 
-### leave(callback)
+### leave([callback])
 - `callback` - Called when the request completes
 
 Leaves the group. The `callback` just gets an optional `err`.
 
-### postAnnouncement(headline, content, callback)
+### postAnnouncement(headline, content[, callback])
 - `headline` - The title of the announcement
 - `content` - What the announcement says
 - `callback` - Called when the request completes
 
 Posts an announcement to the group, provided you have permission to do so. The `callback` just gets an optional `err`.
 
-### scheduleEvent(name, type, description, time, server, callback)
+### scheduleEvent(name, type, description, time[, server, callback])
 - `name` - The event's name/headline
 - `type` - See below
 - `description` - A description for the event
@@ -85,7 +85,7 @@ Schedules a new event for the group. `type` can be one of the strings shown belo
 
 The `callback` just gets an optional `err`.
 
-### setPlayerOfTheWeek(steamID, callback)
+### setPlayerOfTheWeek(steamID[, callback])
 - `steamID` - A `SteamID` object representing the group's new Player of the Week
 - `callback` - Called when the request completes
 
@@ -94,7 +94,7 @@ Changes the group's current Player of the Week. The `callback` gets three argume
 - `oldPOTW` - A `SteamID` representing the former Player of the Week
 - `newPOTW` - A `SteamID` representing the new Player of the Week
 
-### kick(steamID, callback)
+### kick(steamID[, callback])
 - `steamID` - A `SteamID` object representing the player to kick from the group
 - `callback` - Called when the request completes
 
