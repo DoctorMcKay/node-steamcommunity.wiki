@@ -9,13 +9,13 @@ var community = new SteamCommunity();
 
 # Properties
 
-## steamID
+### steamID
 
 Contains our SteamID (as a `SteamID` object) if we're logged in.
 
 # Methods
 
-## login(details, callback)
+### login(details, callback)
 - `details` - An object containing our login details (see below)
 - `callback` - A function which will be called once we're logged in
 
@@ -39,11 +39,19 @@ The parameters passed to the `callback` are as follows:
 - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
 - `steamguard` - If your account is protected by Steam Guard, this is an object containing your `steamID` (as an object) and `sentry` (as a string). To login with this Steam Guard authorization in the future, save these values in a file or a database or something. You can convert the `SteamID` object to a string by calling its `toString()` method, which will return your SteamID as a 64-bit unsigned integer (represented as a string). This value can be passed to the `SteamID` constructor to get it as an object again.
 
-## setCookies(cookies)
+### setCookies(cookies)
 - `cookies` - An array of cookies (as `name=value` pair strings)
 
 Use this to resume a previous session or to use a session that was negotiated elsewhere (using [node-steam](https://github.com/seishun/node-steam), for instance).
 
-## getSessionID()
+### getSessionID()
 
 Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
+
+### getSteamGroup(id, callback)
+- `id` - Either a `SteamID` object or a group's URL (the part after `/groups/`)
+- `callback` - Called when the group's data is loaded and ready
+
+Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) object for a particular group. The `callback` receives two arguments:
+- `err` - If an error occurred, this is a string explaining what happened
+- `group` - A [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) instance
