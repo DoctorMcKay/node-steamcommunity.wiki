@@ -43,7 +43,7 @@ Returns a URL where you can download this group's avatar.
 ### getMembers(callback)
 - `callback` - Called when the member list is available
 
-Retrieves a list of all users in this group. For large groups this could around 30 seconds, possibly longer. The `callback` gets two arguments:
+Retrieves a list of all users in this group. For large groups this could take around 30 seconds, possibly longer. The `callback` gets two arguments:
 - `err` - If an error occurred, this tells you what happened
 - `members` - An array of `SteamID` objects
 
