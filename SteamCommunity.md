@@ -44,6 +44,16 @@ The parameters passed to the `callback` are as follows:
 
 Use this to resume a previous session or to use a session that was negotiated elsewhere (using [node-steam](https://github.com/seishun/node-steam), for instance).
 
+### getWebApiKey(domain, callback)
+- `domain` - A domain name to associate with your key
+- `callback` - A function to be called once the key is obtained
+
+Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), and registers one if needed. Usage of this method constitutes agreement to the [Steam Web API terms of use](https://steamcommunity.com/dev/apiterms).
+
+The callback receives up to two arguments:
+- `err` - If an error occurred, this is a string explaining what happened. You'll get `Access Denied` if you attempt to retrieve an API key on a limited account.
+- `key` - Your API key on success
+
 ### getSessionID()
 
 Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
