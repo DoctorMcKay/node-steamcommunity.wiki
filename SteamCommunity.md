@@ -54,6 +54,14 @@ The callback receives up to two arguments:
 - `err` - If an error occurred, this is a string explaining what happened. You'll get `Access Denied` if you attempt to retrieve an API key on a limited account.
 - `key` - Your API key on success
 
+### parentalUnlock(pin[, callback])
+- `pin` - Your 4-digit Family View PIN
+- `callback` - An optional callback to be invoked on completion
+
+If your account has Family View enabled, calling this will disable it for your current session.
+
+If provided, the callback receives a single argument which is `null` in case of success, or a string explaining an error on failure. It will be `Incorrect PIN` if your PIN is wrong.
+
 ### getSessionID()
 
 Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
