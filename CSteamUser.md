@@ -1,4 +1,4 @@
-A class which stands for a Steam Uer. This class cannot be instantiated directly; it must be received from a call to [`getSteamUser`](SteamCommunity#getsteamuserid-callback).
+A class which stands for a Steam user. This class cannot be instantiated directly; it must be received from a call to [`getSteamUser`](SteamCommunity#getsteamuserid-callback).
 
 # Properties
 
