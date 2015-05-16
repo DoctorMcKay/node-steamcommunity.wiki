@@ -66,6 +66,15 @@ If provided, the callback receives a single argument which is `null` in case of 
 
 Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
 
+### getSteamUser(id, callback)
+- `id` - Either a `SteamID` object or a user's URL (the part after `/id/`)
+- `callback` - Called when the user's data is loaded and ready
+
+Creates and returns a [`CSteamUser`](CSteamUser) object for a particular user. The `callback` receives two arguments:
+
+- `err` - If an error occurred, this is a string explaining what happened
+- `user` - A [`CSteamUser`](CSteamUser) instance
+
 ### getSteamGroup(id, callback)
 - `id` - Either a `SteamID` object or a group's URL (the part after `/groups/`)
 - `callback` - Called when the group's data is loaded and ready
