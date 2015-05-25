@@ -48,6 +48,8 @@ Use this to resume a previous session or to use a session that was negotiated el
 - `domain` - A domain name to associate with your key
 - `callback` - A function to be called once the key is obtained
 
+**v1.0.3 or later required to use this method**
+
 Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), and registers one if needed. Usage of this method constitutes agreement to the [Steam Web API terms of use](https://steamcommunity.com/dev/apiterms).
 
 The callback receives up to two arguments:
@@ -58,9 +60,20 @@ The callback receives up to two arguments:
 - `pin` - Your 4-digit Family View PIN
 - `callback` - An optional callback to be invoked on completion
 
+**v1.0.4 or later required to use this method**
+
 If your account has Family View enabled, calling this will disable it for your current session.
 
 If provided, the callback receives a single argument which is `null` in case of success, or a string explaining an error on failure. It will be `Incorrect PIN` if your PIN is wrong.
+
+### resetItemNotifications([callback])
+- `callback` - An optional callback to be invoked on completion
+
+**v1.0.7 or later required to use this method**
+
+Loads your inventory page, which resets your new items notification to 0.
+
+If provided, the callback received a single argument which is falsy in case of success, or a string explaining an error on failure.
 
 ### getSessionID()
 
