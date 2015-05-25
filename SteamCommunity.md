@@ -66,6 +66,17 @@ If your account has Family View enabled, calling this will disable it for your c
 
 If provided, the callback receives a single argument which is `null` in case of success, or a string explaining an error on failure. It will be `Incorrect PIN` if your PIN is wrong.
 
+### getNotifications(callback)
+- `callback` - Fired when the requested data is available
+    - `err` - `null` on success, or a string describing an error on failure
+    - `notifications` - An object containing properties for each notification type, see below
+
+**v1.0.7 or later required to use this method**
+
+Gets your account's notifications (the things under the green envelope button on the top-right).
+
+The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `trades`. The values of each property are the number of your notifications of that type.
+
 ### resetItemNotifications([callback])
 - `callback` - An optional callback to be invoked on completion
 
