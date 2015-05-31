@@ -1,3 +1,5 @@
+**This page describes the `SteamCommunity` API at version 1.0.x. For the current version, see [SteamCommunity](SteamCommunity).**
+
 `node-steamcommunity` is split into multiple "classes" for simplicity's sake. This page lists all methods and properties available from the root of the module.
 
 You must first instantiate an instance of `node-steamcommunity`. Example:
