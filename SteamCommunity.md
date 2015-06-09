@@ -11,6 +11,8 @@ var community = new SteamCommunity();
 
 ### request
 
+**v2.1.0 or later is required to use this property**
+
 The instance of [`request`](https://www.npmjs.com/package/request) used by `node-steamcommunity`. This will contain your login cookies if you've logged in or set cookies. The version of `request` that `node-steamcommunity` uses is defined in [package.json](https://github.com/DoctorMcKay/node-steamcommunity/blob/master/package.json) and may change at any time.
 
 ### steamID
