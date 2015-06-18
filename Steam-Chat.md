@@ -1,4 +1,4 @@
-`node-steamcommunity` allows you to use Steam Chat via Steam's web chat service. Chat is accessed through properties, methods, and events on your `SteamCommunity` object.
+As of v2.2.0, `node-steamcommunity` allows you to use Steam Chat via Steam's web chat service. Chat is accessed through properties, methods, and events on your `SteamCommunity` object.
 
 # Properties
 
