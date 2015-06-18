@@ -14,7 +14,7 @@ SteamCommunity.ChatState = {
 };
 ```
 
-You can only send and receive chat messages of this value is `LoggedOn`.
+You can only send and receive chat messages if this value is `LoggedOn`.
 
 # Methods
 
@@ -23,10 +23,10 @@ You can only send and receive chat messages of this value is `LoggedOn`.
 
 Starts logging you into web chat. Steam web chat uses long polling so a short `interval` value should be safe. Default is `500`.
 
-Listen for the `chatLoggedOn` event to know when you're successfully logged on.
+Listen for the [`chatLoggedOn`](#chatloggedon) event to know when you're successfully logged on.
 
 ### chatMessage(recipient, text[, type][, callback])
-- `recipient` - The recipient of our message, as a `SteamID` object or something that can parse into a `SteamID` object (STEAM_0:0:23071901, [U:1:46143802], or 76561198006409530 formats)
+- `recipient` - The recipient of our message, as a `SteamID` object or something that can parse into a `SteamID` object (`STEAM_0:0:23071901`, `[U:1:46143802]`, or `76561198006409530` formats)
 - `text` - The message text
 - `type` - Optional. The type of message you're sending. Default is `saytext`. Another possible value is `typing`.
 - `callback` - Optional. Called when the message is successfully sent or an error occurs.
@@ -39,6 +39,10 @@ Sends a chat message to a recipient. A `saytext` message is a regular chat messa
 Logs you off of chat.
 
 # Events
+
+### chatLoggedOn
+
+Emitted in response to a call to [`chatLogon()`](#chatlogoninterval) when we successfully logged on.
 
 ### chatPersonaState
 - `steamID` - The SteamID of the user for whom we just got persona data, as a `SteamID` object
