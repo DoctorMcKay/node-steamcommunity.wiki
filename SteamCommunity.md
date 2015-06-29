@@ -121,4 +121,4 @@ Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamc
 
 Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) object for a particular item. The `callback` receives two arguments:
 - `err` - If an error occurred, this is a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There are no listings for this item.`.
-- `items` - A [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) instance
+- `item` - A [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) instance
