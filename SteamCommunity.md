@@ -111,3 +111,14 @@ Creates and returns a [`CSteamUser`](CSteamUser) object for a particular user. T
 Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) object for a particular group. The `callback` receives two arguments:
 - `err` - If an error occurred, this is a string explaining what happened
 - `group` - A [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) instance
+
+### getMarketItem(appid, hashName, callback)
+- `appid` - The ID of the app to which this item belongs
+- `hashName` - The item's `market_hash_name`
+- `callback` - Called when the item data is loaded and ready
+
+**v2.3.0 or later is required to use this method**
+
+Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) object for a particular item. The `callback` receives two arguments:
+- `err` - If an error occurred, this is a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There are no listings for this item.`.
+- `items` - A [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) instance
