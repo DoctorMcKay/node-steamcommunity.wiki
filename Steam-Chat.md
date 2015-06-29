@@ -18,8 +18,11 @@ You can only send and receive chat messages if this value is `LoggedOn`.
 
 # Methods
 
-### chatLogon([interval])
-- `interval` - The interval in milliseconds between polling requests
+### chatLogon([interval][, uiMode])
+- `interval` - The interval in milliseconds between polling requests (default 500)
+- `uiMode` - `web` to get a globe icon next to your name, `mobile` to get a phone icon (default `web`)
+
+**v2.4.0 or later is required to use the `uiMode` argument**
 
 Starts logging you into web chat. Steam web chat uses long polling so a short `interval` value should be safe. Default is `500`.
 
