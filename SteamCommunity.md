@@ -122,3 +122,21 @@ Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamc
 Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) object for a particular item. The `callback` receives two arguments:
 - `err` - If an error occurred, this is a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There are no listings for this item.`.
 - `item` - A [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) instance
+
+### marketSearch(options, callback)
+- `options` - Provide a string to just search for that string, otherwise an object with one or more of the following properties:
+    - `query` - The query string to search for
+    - `appid` - The AppID of the game you're searching for
+    - `searchDescriptions` - `true` to also search in the descriptions of items (takes longer to search), `false` or omitted otherwise
+- `callback` - Called when results are available
+    - `err` - If an error occurred, this will be a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There were no items matching your search. Try again with different keywords.`
+    - `items` - An array of [`CMarketSearchResult`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketSearchResult) instances
+
+Searches the market for a particular query. If you provide an `appid` to `options`, you can also search for tags. Simply add your search tags with the tag's name being the key and the tag's internal value being the value. For example, to search for TF2 decorated weapons, you'd do this:
+
+```js
+{
+    "appid": 440,
+    "Quality": "paintkitweapon"
+}
+```
