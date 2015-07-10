@@ -132,6 +132,8 @@ Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamc
     - `err` - If an error occurred, this will be a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There were no items matching your search. Try again with different keywords.`
     - `items` - An array of [`CMarketSearchResult`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketSearchResult) instances
 
+**v2.5.0 or later is required to use this method**
+
 Searches the market for a particular query. If you provide an `appid` to `options`, you can also search for tags. Simply add your search tags with the tag's name being the key and the tag's internal value being the value. For example, to search for TF2 decorated weapons, you'd do this:
 
 ```js
