@@ -42,27 +42,30 @@ Returns a URL where you can download this group's avatar.
 
 ### getMembers(callback)
 - `callback` - Called when the member list is available
+    - `err` - `null` on success, an `Error` object on failure
+    - `members` - An array of `SteamID` objects
 
-Retrieves a list of all users in this group. For large groups this could take around 30 seconds, possibly longer. The `callback` gets two arguments:
-- `err` - If an error occurred, this tells you what happened
-- `members` - An array of `SteamID` objects
+Retrieves a list of all users in this group. For large groups this could take around 30 seconds, possibly longer.
 
 ### join([callback])
 - `callback` - Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
 
-Joins the group. The `callback` just gets an optional `err`.
+Joins the group.
 
 ### leave([callback])
 - `callback` - Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
 
-Leaves the group. The `callback` just gets an optional `err`.
+Leaves the group.
 
 ### postAnnouncement(headline, content[, callback])
 - `headline` - The title of the announcement
 - `content` - What the announcement says
 - `callback` - Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
 
-Posts an announcement to the group, provided you have permission to do so. The `callback` just gets an optional `err`.
+Posts an announcement to the group, provided you have permission to do so.
 
 ### scheduleEvent(name, type, description, time[, server, callback])
 - `name` - The event's name/headline
@@ -71,6 +74,7 @@ Posts an announcement to the group, provided you have permission to do so. The `
 - `time` - `null` to start it immediately, otherwise a `Date` object representing a time in the future
 - `server` - If this is a game event (see below), this can be a string containing the game server's IP address or an object containing `ip` and `password` properties. If not a game event, this should be null or undefined.
 - `callback` - Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
 
 Schedules a new event for the group. `type` can be one of the strings shown below, or an AppID to schedule a game-specific event.
 
@@ -83,19 +87,18 @@ Schedules a new event for the group. `type` can be one of the strings shown belo
 - `SportsEvent` - Sporting endeavor
 - `TripEvent` - Out of town excursion
 
-The `callback` just gets an optional `err`.
-
 ### setPlayerOfTheWeek(steamID[, callback])
 - `steamID` - A `SteamID` object representing the group's new Player of the Week
 - `callback` - Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
+    - `oldPOTW` - A `SteamID` representing the former Player of the Week
+    - `newPOTW` - A `SteamID` representing the new Player of the Week
 
-Changes the group's current Player of the Week. The `callback` gets three arguments:
-- `err` - If an error occurred, this is a string telling you what happened
-- `oldPOTW` - A `SteamID` representing the former Player of the Week
-- `newPOTW` - A `SteamID` representing the new Player of the Week
+Changes the group's current Player of the Week.
 
 ### kick(steamID[, callback])
 - `steamID` - A `SteamID` object representing the player to kick from the group
 - `callback` - Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
 
-Kicks a player from the group. The `callback` just gets an optional `err`.
+Kicks a player from the group.
