@@ -80,37 +80,37 @@ Returns a URL where you can download this user's avatar image.
 
 ### addFriend([callback])
 - `callback` - Optional.
-    - `err` - `undefined` on success, a string describing the error on failure
+    - `err` - `null` on success, an `Error` object on failure
 
 Adds the user as a friend.
 
 ### acceptFriendRequest([callback])
 - `callback` - Optional.
-    - `err` - `undefined` on success, a string describing the error on failure
+    - `err` - `null` on success, an `Error` object on failure
 
 Accepts a pending friend request from this user.
 
 ### removeFriend([callback])
 - `callback` - Optional.
-    - `err` - `undefined` on success, a string describing the error on failure
+    - `err` - `null` on success, an `Error` object on failure
 
 Removes the user from your friends list.
 
 ### blockCommunication([callback])
 - `callback` - Optional.
-    - `err` - `undefined` on success, a string describing the error on failure
+    - `err` - `null` on success, an `Error` object on failure
 
 Blocks all communication with the user.
 
 ### unblockCommunication([callback])
 - `callback` - Optional.
-    - `err` - `undefined` on success, a string describing the error on failure
+    - `err` - `null` on success, an `Error` object on failure
 
 Removes the user from your blocked list.
 
 ### comment(message[, callback])
 - `message` - The message to leave on the user's profile
 - `callback` - Optional.
-    - `err` - `undefined` on success, a string describing the error on failure
+    - `err` - `null` on success, an `Error` object on failure
 
 Attempts to post a comment on the user's profile. Fails if profile is private or you don't have permission to post comments on the user's profile.
