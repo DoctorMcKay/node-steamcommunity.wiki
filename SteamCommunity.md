@@ -24,7 +24,10 @@ Contains our SteamID (as a `SteamID` object) if we're logged in.
 ### login(details, callback)
 - `details` - An object containing our login details (see below)
 - `callback` - A function which will be called once we're logged in
-    - `err` - If an error occurred, this is an `Error` object. If your login failed due to Steam Guard, the `message` property will be `SteamGuard` and there will be an `emaildomain` property. If your login failed due to a CAPTCHA being needed, the `message` property will be `CAPTCHA` and there will be a `captchaurl` property.
+    - `err` - If an error occurred, this is an `Error` object. Some common failures:
+        - `SteamGuard` - If your login failed due to Steam Guard, the `message` property will be `SteamGuard` and there will be an `emaildomain` property. Login again and provide the email code as `authCode` to the `details` object.
+        - `SteamGuardMobile` - If your login failed due to Steam Guard and the user has app-based authentication enabled, the `message` property will be `SteamGuardMobile`. Login again and provide the app code as `twoFactorCode` to the `details` object.
+        - `CAPTCHA` - If your login failed due to a CAPTCHA being needed, the `message` property will be `CAPTCHA` and there will be a `captchaurl` property. Login again and provide the CAPTCHA solution as `captcha` to the `details` object.
     - `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
     - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
     - `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
@@ -37,11 +40,10 @@ The structure of `details` is as follows:
     "password": "your Steam password",
     "steamguard": "your Steam Guard value", // only required if logging in with a Steam Guard authorization
     "authCode": "your Steam Guard email code", // only required if logging in with a new email auth code
+    "twoFactorCode": "your Steam Guard app code", // only required if logging in with a Steam Guard app code
     "captcha": "value of prompted captcha" // only required if you have been prompted with a CAPTCHA
 }
 ```
-
-If your account is protected by Steam Guard and you don't have a `sentry` value, simply login with only your `accountName` and `password`, and Steam will email you a new code. Then login again and specify that `authCode`. You'll get your `steamguard` value in the `callback`.
 
 ### loggedIn(callback)
 - `callback` - Called when the result is available. Has three arguments:
