@@ -33,7 +33,7 @@ Listen for the [`chatLoggedOn`](#chatloggedon) event to know when you're success
 - `text` - The message text
 - `type` - Optional. The type of message you're sending. Default is `saytext`. Another possible value is `typing`.
 - `callback` - Optional. Called when the message is successfully sent or an error occurs.
-    - `err` - A string on failure, falsy on success
+    - `err` - An `Error` object on failure, `null` on success
 
 Sends a chat message to a recipient. A `saytext` message is a regular chat message. If you send a `typing` message, `text` is ignored and the recipient's chat window will say that you're typing for 20 seconds.
 
