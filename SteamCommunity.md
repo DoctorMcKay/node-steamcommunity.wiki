@@ -44,6 +44,16 @@ The parameters passed to the `callback` are as follows:
 - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
 - `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
 
+### loggedIn(callback)
+- `callback` - Called when the result is available. Has three arguments:
+    - `err` - If an error occurred, this is a string explaining what happened. Otherwise, `null`.
+    - `loggedIn` - `true` if you're currently logged in, `false` otherwise
+    - `familyView` - `true` if you're currently in family view, `false` otherwise. If `true`, you'll need to call `parentalUnlock` with the correct PIN before you can do anything.
+
+**v2.6.0 or later is required to use this method.**
+
+Use this method to check whether or not you're currently logged into Steam and what your Family View status is.
+
 ### setCookies(cookies)
 - `cookies` - An array of cookies (as `name=value` pair strings)
 
