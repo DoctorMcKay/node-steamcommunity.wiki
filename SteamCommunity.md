@@ -24,6 +24,10 @@ Contains our SteamID (as a `SteamID` object) if we're logged in.
 ### login(details, callback)
 - `details` - An object containing our login details (see below)
 - `callback` - A function which will be called once we're logged in
+    - `err` - If an error occurred, this is an `Error` object. If your login failed due to Steam Guard, the `message` property will be `SteamGuard` and there will be an `emaildomain` property. If your login failed due to a CAPTCHA being needed, the `message` property will be `CAPTCHA` and there will be a `captchaurl` property.
+    - `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
+    - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
+    - `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
 
 The structure of `details` is as follows:
 
@@ -32,21 +36,16 @@ The structure of `details` is as follows:
     "accountName": "your Steam account name",
     "password": "your Steam password",
     "steamguard": "your Steam Guard value", // only required if logging in with a Steam Guard authorization
-    "authCode": "your Steam Guard email code" // only required if logging in with a new email auth code
+    "authCode": "your Steam Guard email code", // only required if logging in with a new email auth code
+    "captcha": "value of prompted captcha" // only required if you have been prompted with a CAPTCHA
 }
 ```
 
 If your account is protected by Steam Guard and you don't have a `sentry` value, simply login with only your `accountName` and `password`, and Steam will email you a new code. Then login again and specify that `authCode`. You'll get your `steamguard` value in the `callback`.
 
-The parameters passed to the `callback` are as follows:
-- `err` - If an error occurred, this is a string explaining the error. If your login failed due to Steam Guard, this value is `SteamGuard`.
-- `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
-- `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
-- `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
-
 ### loggedIn(callback)
 - `callback` - Called when the result is available. Has three arguments:
-    - `err` - If an error occurred, this is a string explaining what happened. Otherwise, `null`.
+    - `err` - If an error occurred, this is an `Error` object. Otherwise, `null`.
     - `loggedIn` - `true` if you're currently logged in, `false` otherwise
     - `familyView` - `true` if you're currently in family view, `false` otherwise. If `true`, you'll need to call `parentalUnlock` with the correct PIN before you can do anything.
 
@@ -62,28 +61,25 @@ Use this to resume a previous session or to use a session that was negotiated el
 ### getWebApiKey(domain, callback)
 - `domain` - A domain name to associate with your key
 - `callback` - A function to be called once the key is obtained
+    - `err` - If an error occurred, this is an `Error` object. The `message` property will be `Access Denied` if you attempt to retrieve an API key on a limited account.
+    - `key` - Your API key on success
 
 **v1.0.3 or later required to use this method**
 
 Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), and registers one if needed. Usage of this method constitutes agreement to the [Steam Web API terms of use](https://steamcommunity.com/dev/apiterms).
 
-The callback receives up to two arguments:
-- `err` - If an error occurred, this is a string explaining what happened. You'll get `Access Denied` if you attempt to retrieve an API key on a limited account.
-- `key` - Your API key on success
-
 ### parentalUnlock(pin[, callback])
 - `pin` - Your 4-digit Family View PIN
 - `callback` - An optional callback to be invoked on completion
+    - `err` - If an error occurred, an `Error` object. `null` otherwise. If your PIN was wrong, the `message` property will be `Incorrect PIN`.
 
 **v1.0.4 or later required to use this method**
 
 If your account has Family View enabled, calling this will disable it for your current session.
 
-If provided, the callback receives a single argument which is `null` in case of success, or a string explaining an error on failure. It will be `Incorrect PIN` if your PIN is wrong.
-
 ### getNotifications(callback)
 - `callback` - Fired when the requested data is available
-    - `err` - `null` on success, or a string describing an error on failure
+    - `err` - `null` on success, or an `Error` object on failure
     - `notifications` - An object containing properties for each notification type, see below
 
 **v1.0.7 or later required to use this method**
@@ -94,12 +90,11 @@ The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `tr
 
 ### resetItemNotifications([callback])
 - `callback` - An optional callback to be invoked on completion
+    - `err` - An `Error` object on failure, `null` on success
 
 **v1.0.7 or later required to use this method**
 
 Loads your inventory page, which resets your new items notification to 0.
-
-If provided, the callback received a single argument which is falsy in case of success, or a string explaining an error on failure.
 
 ### getSessionID()
 
@@ -108,30 +103,29 @@ Returns the session ID of your current session, or generates a new one if you do
 ### getSteamUser(id, callback)
 - `id` - Either a `SteamID` object or a user's URL (the part after `/id/`)
 - `callback` - Called when the user's data is loaded and ready
+    - `err` - If an error occurred, this is an `Error` object. `null` otherwise.
+    - `user` - A [`CSteamUser`](CSteamUser) instance
 
-Creates and returns a [`CSteamUser`](CSteamUser) object for a particular user. The `callback` receives two arguments:
-
-- `err` - If an error occurred, this is a string explaining what happened
-- `user` - A [`CSteamUser`](CSteamUser) instance
+Creates and returns a [`CSteamUser`](CSteamUser) object for a particular user.
 
 ### getSteamGroup(id, callback)
 - `id` - Either a `SteamID` object or a group's URL (the part after `/groups/`)
 - `callback` - Called when the group's data is loaded and ready
+    - `err` - If an error occurred, this is an `Error` object
+    - `group` - A [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) instance
 
-Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) object for a particular group. The `callback` receives two arguments:
-- `err` - If an error occurred, this is a string explaining what happened
-- `group` - A [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) instance
+Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) object for a particular group.
 
 ### getMarketItem(appid, hashName, callback)
 - `appid` - The ID of the app to which this item belongs
 - `hashName` - The item's `market_hash_name`
 - `callback` - Called when the item data is loaded and ready
+    - `err` - If an error occurred, this is an `Error` object. If the item is not on the market or doesn't exist, the `message` property will be `There are no listings for this item.`.
+    - `item` - A [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) instance
 
 **v2.3.0 or later is required to use this method**
 
-Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) object for a particular item. The `callback` receives two arguments:
-- `err` - If an error occurred, this is a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There are no listings for this item.`.
-- `item` - A [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) instance
+Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketItem) object for a particular item.
 
 ### marketSearch(options, callback)
 - `options` - Provide a string to just search for that string, otherwise an object with one or more of the following properties:
@@ -139,7 +133,7 @@ Creates and returns a [`CMarketItem`](https://github.com/DoctorMcKay/node-steamc
     - `appid` - The AppID of the game you're searching for
     - `searchDescriptions` - `true` to also search in the descriptions of items (takes longer to search), `false` or omitted otherwise
 - `callback` - Called when results are available
-    - `err` - If an error occurred, this will be a string explaining what happened. If the item is not on the market or doesn't exist, this will be `There were no items matching your search. Try again with different keywords.`
+    - `err` - If an error occurred, this will be an `Error` object. If the item is not on the market or doesn't exist, the `message` property will be `There were no items matching your search. Try again with different keywords.`
     - `items` - An array of [`CMarketSearchResult`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CMarketSearchResult) instances
 
 **v2.5.0 or later is required to use this method**
