@@ -40,7 +40,6 @@ If this is a commodity, the value of the highest buy order for this item, in cen
 
 ### updatePrice([callback])
 - `callback` - Optional. Fired when the data is updated.
+    - `err` - `null` on success, an `Error` object on failure
 
 If this is a commodity item, you can call this to fetch the latest prices. If not a commodity, this will throw an `Error`. Once complete, `quantity`, `lowestPrice`, `buyQuantity`, and `highestBuyOrder` will be updated.
-
-If an error occurs, the callback will receive a single string argument describing the error. The argument will be `undefined` on success.
