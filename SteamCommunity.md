@@ -148,3 +148,36 @@ Searches the market for a particular query. If you provide an `appid` to `option
     "Quality": "paintkitweapon"
 }
 ```
+
+### editProfile(settings[, callback])
+- `settings` - An object containing one or more of the following properties
+    - `name` - Your new profile name
+    - `realName` - Your new profile "real name", or empty to remove it
+    - `summary` - Your new profile summary
+    - `country` - A country code, like `US`, or empty to remove it
+    - `state` - A state code, like `FL`, or empty to remove it
+    - `city` - A numeric city code
+    - `customURL` - Your new profile custom URL
+    - `background` - The assetid of an owned profile background which you want to equip
+    - `featuredBadge` - The ID of your new featured badge. Currently game badges aren't supported, only badges whose pages end in `/badge/<id>`
+    - `primaryGroup` - A `SteamID` object for your new primary Steam group, or a string which can parse into a `SteamID`
+- `callback` - Optional. Called when the request completes.
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.2.0 or later is required to use this method.**
+
+Updates one or more parts of your profile.
+
+### profileSettings(settings[, callback])
+- `settings` - An object containing one or more of the following properties
+    - `profile` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired profile privacy state
+    - `comments` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired profile comments privacy state
+    - `inventory` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired inventory privacy state
+    - `inventoryGifts` - `true` to keep your Steam gift inventory private, `false` otherwise
+    - `emailConfirmation` - `true` to enable trading email confirmations, `false` to disable them (disabling requires email confirmation)
+- `callback` - Optional. Called when the request completes.
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.2.0 or later is required to use this method.**
+
+Updates one or more parts of your profile settings.
