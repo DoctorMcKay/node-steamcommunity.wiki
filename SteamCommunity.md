@@ -152,14 +152,14 @@ Searches the market for a particular query. If you provide an `appid` to `option
 ### editProfile(settings[, callback])
 - `settings` - An object containing one or more of the following properties
     - `name` - Your new profile name
-    - `realName` - Your new profile "real name", or empty to remove it
+    - `realName` - Your new profile "real name", or empty string to remove it
     - `summary` - Your new profile summary
-    - `country` - A country code, like `US`, or empty to remove it
-    - `state` - A state code, like `FL`, or empty to remove it
-    - `city` - A numeric city code
+    - `country` - A country code, like `US`, or empty string to remove it
+    - `state` - A state code, like `FL`, or empty string to remove it
+    - `city` - A numeric city code, or empty string to remove it
     - `customURL` - Your new profile custom URL
-    - `background` - The assetid of an owned profile background which you want to equip
-    - `featuredBadge` - The ID of your new featured badge. Currently game badges aren't supported, only badges whose pages end in `/badge/<id>`
+    - `background` - The assetid of an owned profile background which you want to equip, or empty string to remove it
+    - `featuredBadge` - The ID of your new featured badge, or empty string to remove it. Currently game badges aren't supported, only badges whose pages end in `/badge/<id>`
     - `primaryGroup` - A `SteamID` object for your new primary Steam group, or a string which can parse into a `SteamID`
 - `callback` - Optional. Called when the request completes.
     - `err` - An `Error` object on failure, or `null` on success
