@@ -153,6 +153,8 @@ Searches the market for a particular query. If you provide an `appid` to `option
 - `callback` - Called when the action is complete
     - `err` - `null` on success, or an `Error` object on failure
 
+**v3.3.0 or later is required to use this method.**
+
 If your Steam account is new and your profile isn't set up yet, you can call this to create it.
 
 ### editProfile(settings[, callback])
