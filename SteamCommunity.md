@@ -118,6 +118,15 @@ Creates and returns a [`CSteamUser`](CSteamUser) object for a particular user.
 
 Creates and returns a [`CSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CSteamGroup) object for a particular group.
 
+### getMarketApps(callback)
+- `callback` - Called when the requested data is available
+    - `err` - `null` on success, or an `Error` object on failure
+    - `apps` - An object whose keys are AppIDs and whose values are the names of the apps
+
+**v3.4.0 or later is required to use this method**
+
+Requests a list of all apps which support the Steam Community Market (this list is scraped from the app buttons on the right side of the market home page).
+
 ### getMarketItem(appid, hashName, callback)
 - `appid` - The ID of the app to which this item belongs
 - `hashName` - The item's `market_hash_name`
