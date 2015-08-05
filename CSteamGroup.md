@@ -70,7 +70,7 @@ Steam returns at most 1000 users per page. Therefore, `node-steamcommunity` will
 - To **not** use `addresses`:
     - `community.getGroupMembers(groupID, callback)`
 - To use `addresses`:
-    - `dcommunity.getGroupMembersEx(groupID, addresses, callback)`
+    - `community.getGroupMembersEx(groupID, addresses, callback)`
 
 ### join([callback])
 - `callback` - Called when the request completes
