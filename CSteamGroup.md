@@ -1,5 +1,16 @@
 A class which stands for a Steam group. This class cannot be instantiated directly; it must be received from a call to [`getSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/SteamCommunity#getsteamgroupid-callback).
 
+As of v3.5.0, if you don't want to bother with setting up a `CSteamGroup` object, methods on this page marked with a **non-object method name** can be called directly on your `SteamCommunity` instance, with the group's SteamID being the first parameter. For example:
+
+```js
+var SteamCommunity = require('steamcommunity');
+var community = new SteamCommunity();
+
+community.getGroupMembers("103582791434202956", function(err, members) {
+    /* do something... */
+});
+```
+
 # Properties
 
 ### steamID
@@ -45,19 +56,25 @@ Returns a URL where you can download this group's avatar.
     - `err` - `null` on success, an `Error` object on failure
     - `members` - An array of `SteamID` objects
 
+**Non-object method name: `getGroupMembers`**
+
 Retrieves a list of all users in this group. For large groups this could take around 30 seconds, possibly longer.
 
 ### join([callback])
 - `callback` - Called when the request completes
     - `err` - `null` on success, an `Error` object on failure
 
-Joins the group.
+**Non-object method name: `joinGroup`**
+
+Joins a group.
 
 ### leave([callback])
 - `callback` - Called when the request completes
     - `err` - `null` on success, an `Error` object on failure
 
-Leaves the group.
+**Non-object method name: `leaveGroup`**
+
+Leaves a group.
 
 ### postAnnouncement(headline, content[, callback])
 - `headline` - The title of the announcement
@@ -65,7 +82,9 @@ Leaves the group.
 - `callback` - Called when the request completes
     - `err` - `null` on success, an `Error` object on failure
 
-Posts an announcement to the group, provided you have permission to do so.
+**Non-object method name: `postGroupAnnouncement`**
+
+Posts an announcement to a group, provided you have permission to do so.
 
 ### scheduleEvent(name, type, description, time[, server, callback])
 - `name` - The event's name/headline
@@ -75,6 +94,8 @@ Posts an announcement to the group, provided you have permission to do so.
 - `server` - If this is a game event (see below), this can be a string containing the game server's IP address or an object containing `ip` and `password` properties. If not a game event, this should be null or undefined.
 - `callback` - Called when the request completes
     - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `scheduleGroupEvent`**
 
 Schedules a new event for the group. `type` can be one of the strings shown below, or an AppID to schedule a game-specific event.
 
@@ -94,6 +115,8 @@ Schedules a new event for the group. `type` can be one of the strings shown belo
     - `oldPOTW` - A `SteamID` representing the former Player of the Week
     - `newPOTW` - A `SteamID` representing the new Player of the Week
 
+**Non-object method name: `setGroupPlayerOfTheWeek`**
+
 Changes the group's current Player of the Week.
 
 ### kick(steamID[, callback])
@@ -101,4 +124,26 @@ Changes the group's current Player of the Week.
 - `callback` - Called when the request completes
     - `err` - `null` on success, an `Error` object on failure
 
+**Non-object method name: `kickGroupMember`**
+
 Kicks a player from the group.
+
+### getHistory([page, ]callback)
+- `page` - The page of history that you're requesting, starting at 1
+- `callback` - Called when requested data is available
+    - `err` - `null` on success, an `Error` object on failure
+    - `history` - An object containing group history for this page
+        - `first` - The index of the first history item on this page, starting at 1
+        - `last` - The index of the last history item on this page
+        - `total` - How many total history items there are
+        - `items` - An array of group history objects
+            - `type` - A string containing the item history type. This is the type displayed on the history page, without spaces. For example, `NewMember`, `InviteSent`, etc.
+            - `date` - A `Date` object containing the date and time when this action took place. Since the history page doesn't display any years, the year could possibly be incorrect.
+            - `user` - A `SteamID` object containing the SteamID of the user who either performed or received this action. For example, on `NewMember` this is the new group member, on `InviteSent` this is the invite recipient, on `NewAnnouncement`, this is the author
+            - `actor` - Not present on all history types. This is the user who performed the action if `user` is the receipient of the action
+
+**Non-object method name: `getGroupHistory`**
+
+**v3.5.0 or later is required to use this method.**
+
+Requests a page of group history (visible at https://steamcommunity.com/groups/yourgroup/history).
