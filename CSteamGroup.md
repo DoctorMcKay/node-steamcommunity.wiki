@@ -1,5 +1,7 @@
 A class which stands for a Steam group. This class cannot be instantiated directly; it must be received from a call to [`getSteamGroup`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/SteamCommunity#getsteamgroupid-callback).
 
+# Non-Object Methods
+
 As of v3.5.0, if you don't want to bother with setting up a `CSteamGroup` object, methods on this page marked with a **non-object method name** can be called directly on your `SteamCommunity` instance, with the group's SteamID being the first parameter. For example:
 
 ```js
