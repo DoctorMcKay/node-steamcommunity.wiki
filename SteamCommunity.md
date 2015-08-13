@@ -205,3 +205,16 @@ Updates one or more parts of your profile.
 **v3.2.0 or later is required to use this method.**
 
 Updates one or more parts of your profile settings.
+
+### uploadAvatar(image[, format][, callback])
+- `image` - A `Buffer` containing the image, a string containing a URL to the image, or a string containing the path to the image on the local disk
+- `format` - Optional. The format of the image. See below.
+- `callback` - Optional. Called when the upload is complete or fails.
+    - `err` - An `Error` object on failure or `null` on success
+    - `url` - The URL to the new image on Steam's CDN
+
+**v3.6.0 or later is required to use this method.**
+
+Replaces your current avatar image with a new one. `format` is required if `image` is a `Buffer`, else it will be detected from the `Content-Type` header (if `image` is a URL) or the file extension (if `image` is a local path). If provided, `format` should be one of `jpg` (or `jpeg`), `gif`, or `png`. These are the only supported image formats.
+
+The only supported protocols for URLs are `http://` and `https://`. Any other string will be treated as a local path.
