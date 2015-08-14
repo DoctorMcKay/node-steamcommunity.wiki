@@ -1,5 +1,18 @@
 A class which stands for a Steam user. This class cannot be instantiated directly; it must be received from a call to [`getSteamUser`](SteamCommunity#getsteamuserid-callback).
 
+# Non-Object Methods
+
+As of v3.7.0, if you don't want to bother with setting up a `CSteamUser` object, methods on this page marked with a **non-object method name** can be called directly on your `SteamCommunity` instance, with the user's SteamID (as a `SteamID` object or a string which can be parsed into one) being the first parameter. For example:
+
+```js
+var SteamCommunity = require('steamcommunity');
+var community = new SteamCommunity();
+
+community.addFriend("[U:1:46143802]", function(err) {
+    /* do something... */
+});
+```
+
 # Properties
 
 ### steamID
@@ -82,11 +95,15 @@ Returns a URL where you can download this user's avatar image.
 - `callback` - Optional.
     - `err` - `null` on success, an `Error` object on failure
 
+**Non-object method name: `addFriend`**
+
 Adds the user as a friend.
 
 ### acceptFriendRequest([callback])
 - `callback` - Optional.
     - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `acceptFriendRequest`**
 
 Accepts a pending friend request from this user.
 
@@ -94,17 +111,23 @@ Accepts a pending friend request from this user.
 - `callback` - Optional.
     - `err` - `null` on success, an `Error` object on failure
 
+**Non-object method name: `removeFriend`**
+
 Removes the user from your friends list.
 
 ### blockCommunication([callback])
 - `callback` - Optional.
     - `err` - `null` on success, an `Error` object on failure
 
+**Non-object method name: `blockCommunication`**
+
 Blocks all communication with the user.
 
 ### unblockCommunication([callback])
 - `callback` - Optional.
     - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `unblockCommunication`**
 
 Removes the user from your blocked list.
 
@@ -113,4 +136,17 @@ Removes the user from your blocked list.
 - `callback` - Optional.
     - `err` - `null` on success, an `Error` object on failure
 
+**Non-object method name: `postUserComment`**
+
 Attempts to post a comment on the user's profile. Fails if profile is private or you don't have permission to post comments on the user's profile.
+
+### inviteToGroup(groupID[, callback])
+- `groupID` - The SteamID of the group, as a `SteamID` object or a string which can be parsed into one
+- `callback` - Optional.
+    - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `inviteUserToGroup`**
+
+**v3.7.0 or later is required to use this method.**
+
+Attempts to invite the user to a Steam group. Fails if you're not friends with them and the group is too big.
