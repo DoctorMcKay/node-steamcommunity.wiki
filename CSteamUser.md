@@ -152,3 +152,29 @@ Attempts to post a comment on the user's profile. Fails if profile is private or
 Attempts to invite the user to a Steam group. Fails if you're not friends with them and the group is too big.
 
 **Use this in accordance with the Steam Subscriber Agreement and don't send unsolicited group invites.**
+
+### getInventoryContexts(callback)
+- `callback` - Required. Called when the requested data is available.
+    - `err` - `null` on success, an `Error` object on failure
+    - `apps` - An object whose keys are AppIDs and values are objects containing app and context data
+
+**Non-object method name: `getUserInventoryContexts`**
+
+**v3.8.0 or later is required to use this method.**
+
+Gets info about what inventories are available to a user. Calling this for your own logged-in account will reset the number of new items you have to 0.
+
+### getInventory(appID, contextID, tradableOnly, callback)
+- `appID` - The AppID of the app which owns the inventory you want to retrieve
+- `contextID` - The ContextID of the context within the app you want to load
+- `tradableOnly` - `true` to only get tradable items, `false` to get all
+- `callback` - Required. Called when requested data is available.
+    - `err` - `null` on success, an `Error` object on failure
+    - `inventory` - An array containing [`CEconItem`](CEconItem) objects for the user's inventory items
+    - `currency` - An array containing [`CEconItem`](CEconItem) objects for the user's currency items (only used by Spiral Knights to the extent of my knowledge)
+
+**Non-object method name: `getUserInventory`**
+
+**v3.8.0 or later is required to use this method.**
+
+Gets the contents of a user's inventory.
