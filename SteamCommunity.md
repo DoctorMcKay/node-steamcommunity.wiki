@@ -218,3 +218,27 @@ Updates one or more parts of your profile settings.
 Replaces your current avatar image with a new one. `format` is required if `image` is a `Buffer`, else it will be detected from the `Content-Type` header (if `image` is a URL) or the file extension (if `image` is a local path). If provided, `format` should be one of `jpg` (or `jpeg`), `gif`, or `png`. These are the only supported image formats.
 
 The only supported protocols for URLs are `http://` and `https://`. Any other string will be treated as a local path.
+
+### getInventoryHistory([options, ]callback)
+- `options` - Optional. An object containing any or all of the following properties:
+    - `page` - The page number of inventory history to retrieve, starting at 1. There are 30 items per page. Defaults to 1.
+    - `resolveVanityURLs` - The inventory history page doesn't give Steam IDs for users who have configured a custom profile URL. If this is specified, then `node-steam-inventoryhistory` will request the XML profile of each unique trader to get their Steam IDs. Defaults to `false`.
+- `callback` - Called when the requested data is available.
+    - `err` - An `Error` object on failure, or `null` if success
+    - `history` - An object containing the data on the requested history page:
+        - `first` - The index of the first trade on this page, starting from 1, where 1 is the most recent trade we've made. For example, if you request page 3 and there are 30 items per page, this will be 61.
+        - `last` - The index of the last trade on this page.
+        - `totalTrades` - The total number of trades in your history.
+        - `trades` - An array containing the trades on this page:
+            - `date` - A Date object for the date and time when this trade took place.
+            - `partnerName` - The current profile name of the person you traded with.
+            - `partnerSteamID` - A `SteamID` object for the person you traded with. This will be `null` if they have a custom URL and you didn't specify `resolveVanityURLs`.
+            - `partnerVanityURL` - The custom profile URL of the person you traded with, if it exists. `null` if they don't have one.
+            - `itemsReceived` - An array of [`CEconItem`](CEconItem) items you received.
+            - `itemsGiven` - An array of [`CEconItem`](CEconItem) items you lost.
+
+**v3.9.0 or later is required to use this method.**
+
+Gets a page of trades from your inventory history. This was originally provided by [`node-steam-inventoryhistory`](https://github.com/DoctorMcKay/node-steam-inventory-history) (now deprecated).
+
+Note that this method may take quite some time to complete since Steam generally takes a while to generate and send the inventory history page.
