@@ -252,6 +252,35 @@ Gets a page of trades from your inventory history. This was originally provided 
 
 Note that this method may take quite some time to complete since Steam generally takes a while to generate and send the inventory history page.
 
+### enableTwoFactor(callback)
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `response` - The entire response from Steam
+
+**v3.11.0 or later is required to use this method**
+
+Starts the process to turn on TOTP for your account. You must have a phone number already linked with and verified on your account.
+
+You'll be sent an SMS with an activation code that you'll need to provide to `finalizeTwoFactor`.
+
+**You should save the entire `response` object somewhere secure.** You can use `JSON.stringify` on it safely.
+
+Properties of note in the `response` object:
+- `status` - A value from `EResult`. If this is not `OK` (1), then the request failed.
+- `shared_secret` - This is your secret that's used for two-factor authentication.
+- `revocation_code` - You will need this in the future to disable two-factor authentication.
+
+### finalizeTwoFactor(activationCode, callback)
+- `activationCode` - The activation code you received in your SMS
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.11.0 or later is required to use this method**
+
+Finishes the process of enabling TOTP two-factor authentication for your account. You can use [`steam-totp`](https://www.npmjs.com/package/steam-totp) in the future when logging on to get a code.
+
+**If TOTP two-factor authentication is enabled, a code will be required *on every login*.**
+
 ### disableTwoFactor(revocationCode, callback)
 - `revocationCode` - Your two-factor revocation code, which has the format `Rxxxxx`, where `x` is a number
 - `callback` - Called when the request completes
