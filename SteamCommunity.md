@@ -77,6 +77,15 @@ Use this to resume a previous session or to use a session that was negotiated el
 
 Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), and registers one if needed. Usage of this method constitutes agreement to the [Steam Web API terms of use](https://steamcommunity.com/dev/apiterms).
 
+### getWebApiOauthToken(callback)
+- `callback` - A function to be called once the token is obtained
+    - `err` - If an error occurred, this is an `Error` object
+    - `token` - Your oauth token on success
+
+**v3.10.0 or later is required to use this method**
+
+Gets an oauth access token for those WebAPI methods that need one.
+
 ### parentalUnlock(pin[, callback])
 - `pin` - Your 4-digit Family View PIN
 - `callback` - An optional callback to be invoked on completion
@@ -242,3 +251,12 @@ The only supported protocols for URLs are `http://` and `https://`. Any other st
 Gets a page of trades from your inventory history. This was originally provided by [`node-steam-inventoryhistory`](https://github.com/DoctorMcKay/node-steam-inventory-history) (now deprecated).
 
 Note that this method may take quite some time to complete since Steam generally takes a while to generate and send the inventory history page.
+
+### disableTwoFactor(revocationCode, callback)
+- `revocationCode` - Your two-factor revocation code, which has the format `Rxxxxx`, where `x` is a number
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success. In some failures, there may be an `eresult` property defined.
+
+**v3.10.0 or later is required to use this method**
+
+Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
