@@ -270,7 +270,8 @@ Properties of note in the `response` object:
 - `shared_secret` - This is your secret that's used for two-factor authentication.
 - `revocation_code` - You will need this in the future to disable two-factor authentication.
 
-### finalizeTwoFactor(activationCode, callback)
+### finalizeTwoFactor(shared_secret, activationCode, callback)
+- `shared_secret` - shared_secret that you received in enableTwoFactor response
 - `activationCode` - The activation code you received in your SMS
 - `callback` - Called when the request completes
     - `err` - An `Error` object on failure, or `null` on success
