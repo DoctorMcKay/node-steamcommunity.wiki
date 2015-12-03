@@ -290,3 +290,36 @@ Finishes the process of enabling TOTP two-factor authentication for your account
 **v3.10.0 or later is required to use this method**
 
 Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
+
+### getConfirmations(time, key, callback)
+- `time` - The Unix timestamp with which the following key was generated
+- `key` - The confirmation key that was generated using the preceeding time and the tag "conf" (this key can be reused). You can use [`steam-totp`](https://www.npmjs.com/package/steam-totp) to generate this.
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `confirmations` - An array of [`CConfirmation`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation) objects
+
+**v3.12.1 or later is required to use this method**
+
+Get your account's outstanding confirmations. Only works if you're using two-factor authentication.
+
+### getConfirmationOfferID(confID, time, key, callback)
+- `confID` - The confirmation's ID
+- `time`
+- `key`
+- `callback`
+
+**v3.12.1 or later is required to use this method**
+
+Procedural-style version of [`CConfirmation#getOfferID`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation#getofferidtime-key-callback)
+
+### respondToConfirmation(confID, confKey, time, key, accept, callback)
+- `confID` - The confirmation's ID
+- `confKey` - The confirmation's key
+- `time`
+- `key`
+- `accept`
+- `callback`
+
+**v3.12.1 or later is required to use this method**
+
+Procedural-style version of [`CConfirmation#respond`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation#respondtime-key-accept-callback)
