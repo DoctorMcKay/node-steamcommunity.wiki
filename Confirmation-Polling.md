@@ -1,0 +1,47 @@
+As of v3.12.1, `node-steamcommunity` can automatically poll for your account/trade confirmations and emit events when a new one comes in. Use these methods and events on `SteamCommunity` to use this feature.
+
+# Methods
+
+### startConfirmationChecker(pollInterval)
+- `pollInterval` - The time between polls in milliseconds. This probably shouldn't be any less than 10,000.
+
+Start automatic polling.
+
+### stopConfirmationChecker()
+
+Stop automatic polling.
+
+### checkConfirmations()
+
+Trigger a confirmation poll right now. This will reset the poll timer. It might be handy to call this right after you send/accept a trade that requires confirmation.
+
+# Events
+
+### confKeyNeeded
+- `tag` - The tag that should be used to generate this key
+- `callback` - You should call this function when you have the key ready
+    - `err` - If an error occurred when you were getting the key, pass an `Error` object here and no further arguments. If successful, pass `null` here.
+    - `time` - The Unix timestamp that you used to generate this key
+    - `key` - The base64 string key
+
+This event will be emitted when the confirmation checker needs a new confirmation key to continue. Keys that can be reused will be saved for up to five minutes before they are requested again.
+
+**The checker will pause until you call the callback.** Because of this, it is very important that you call the callback, even if an error occurred. Generating the key is a synchronous operation, but some implementations may store the secrets on an external server and request a key asynchronously. For this reason, the callback accepts an `err` argument.
+
+Here's a basic example:
+
+```js
+community.on('confKeyNeeded', function(tag, callback) {
+    var time = Math.floor(Date.now() / 1000);
+    callback(null, time, SteamTotp.getConfirmationKey(identitySecret, time, tag));
+});
+```
+
+### newConfirmation
+- `confirmation` - A [`CConfirmation`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation) object
+
+Emitted when a new confirmation is received. This will be emitted once per confirmation.
+
+A special property `offerID` will be defined which is the ID of the trade offer that the confirmation is confirming. If this confirmation isn't for an offer, this will be `undefined`. Adding this property requires one request per confirmation to find the offer ID. If you don't need these IDs and you want to save requests, always return an error in the `confKeyNeeded` event when the tag is "details".
+
+If multiple new confirmations are found in one poll, this event will be deferred by 1 second for each confirmation. This is to ensure that you don't accidentally generate the same key twice for two confirmations. If events are still enqueued when another poll is performed and even more confirmations are found at that time, there may be overlap.
