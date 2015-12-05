@@ -2,14 +2,15 @@ As of v3.12.1, `node-steamcommunity` can automatically poll for your account/tra
 
 # Methods
 
-### startConfirmationChecker(pollInterval)
+### startConfirmationChecker(pollInterval[, identitySecret])
 - `pollInterval` - The time between polls in milliseconds. This probably shouldn't be any less than 10,000.
+- `identitySecret` - Optional. Your `identity_secret` as a `Buffer`, or base64/hex string.
 
-Start automatic polling.
+Start automatic polling. If you provide your `identitySecret`, then no events will be emitted and all confirmations will always be accepted. **Use at your own risk!**
 
 ### stopConfirmationChecker()
 
-Stop automatic polling.
+Stop automatic polling. If you set your `identitySecret` previously, this will delete it.
 
 ### checkConfirmations()
 
@@ -44,4 +45,4 @@ Emitted when a new confirmation is received. This will be emitted once per confi
 
 A special property `offerID` will be defined which is the ID of the trade offer that the confirmation is confirming. If this confirmation isn't for an offer, this will be `undefined`. Adding this property requires one request per confirmation to find the offer ID. If you don't need these IDs and you want to save requests, always return an error in the `confKeyNeeded` event when the tag is "details".
 
-If multiple new confirmations are found in one poll, this event will be deferred by 1 second for each confirmation. This is to ensure that you don't accidentally generate the same key twice for two confirmations. If events are still enqueued when another poll is performed and even more confirmations are found at that time, there may be overlap.
+This event will be emitted at most once per second. This is to ensure that you don't accidentally generate the same key twice for two confirmations.
