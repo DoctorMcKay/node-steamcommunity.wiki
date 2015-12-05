@@ -6,6 +6,8 @@ As of v3.12.1, `node-steamcommunity` can automatically poll for your account/tra
 - `pollInterval` - The time between polls in milliseconds. This probably shouldn't be any less than 10,000.
 - `identitySecret` - Optional. Your `identity_secret` as a `Buffer`, or base64/hex string.
 
+**v3.14.0 or later is required to use `identitySecret`**
+
 Start automatic polling. If you provide your `identitySecret`, then no events will be emitted and all confirmations will always be accepted. **Use at your own risk!**
 
 ### stopConfirmationChecker()
