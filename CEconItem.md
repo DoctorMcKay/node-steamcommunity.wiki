@@ -26,7 +26,7 @@ The second half of the item cache identifier.
 How much of this item is in this stack.
 
 ### pos
-The item's position within the inventory (starting at 1).
+The item's position within the inventory (starting at 1). Not defined if this item wasn't retrieved directly from an inventory (e.g. from a trade offer or inventory history).
 
 ### name
 The item's display name.
@@ -60,6 +60,9 @@ How many days for which the item will be unmarketable after being sold on the ma
 
 ### descriptions
 An array of objects containing information about the item. Displayed under the item's `type`.
+
+### fraudwarnings
+An array of strings containing "fraud warnings" about the item. In inventories and trades, items with fraud warnings have a red (!) symbol, and fraud warnings are displayed in red under the item's name.
 
 ### tags
 An array of objects containing the item's inventory tags.
