@@ -240,6 +240,7 @@ The only supported protocols for URLs are `http://` and `https://`. Any other st
         - `last` - The index of the last trade on this page.
         - `totalTrades` - The total number of trades in your history.
         - `trades` - An array containing the trades on this page:
+            - `onHold` - `true` if this trade is on hold (in escrow), `false` if not
             - `date` - A Date object for the date and time when this trade took place.
             - `partnerName` - The current profile name of the person you traded with.
             - `partnerSteamID` - A `SteamID` object for the person you traded with. This will be `null` if they have a custom URL and you didn't specify `resolveVanityURLs`.
