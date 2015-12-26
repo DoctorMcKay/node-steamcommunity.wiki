@@ -38,6 +38,7 @@ Constructs a new instance of SteamCommunity.
     - `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
     - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
     - `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
+    - `oAuthToken` - An oAuth token. You can use this value along with the `steamguard` value with `oAuthLogin` for subsequent passwordless logins.
 
 The structure of `details` is as follows:
 
@@ -51,6 +52,18 @@ The structure of `details` is as follows:
     "captcha": "value of prompted captcha" // only required if you have been prompted with a CAPTCHA
 }
 ```
+
+### oAuthLogin(steamguard, oAuthToken, callback)
+- `steamguard` - The `steamguard` value from the callback of `login`
+- `oAuthToken` - The `oAuthToken` value from the callback of `login`
+- `callback` - Called when the login request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `sessionID` - Your `sessionid` value. If an external library prompts for it, you'll need this. Otherwise, you can safely ignore it.
+    - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
+
+**v3.16.0 or later is required to use this method**
+
+Facilitates passwordless login using details received from a previous `login` request.
 
 ### loggedIn(callback)
 - `callback` - Called when the result is available. Has three arguments:
