@@ -273,6 +273,8 @@ Properties of note in the `response` object:
 - `identity_secret` - This is your secret that's used for confirming trades.
 - `revocation_code` - You will need this in the future to disable two-factor authentication.
 
+**NOTE:** If you didn't login directly through `node-steamcommunity` (that is, you used `setCookies` instead of `login`), there is a chance that Steam will deny access to this method. This is because some accounts (we don't know why) are being denied access to web chat, despite being unlimited. The WebAPI request to enable 2FA requires an oAuth token, which is either accessible via mobile login or via webchat. If you're receiving an access denied error, either use `login` directly with your account name/password/Steam Guard code, or use `node-steam-user`'s 2FA methods.
+
 ### finalizeTwoFactor(shared_secret, activationCode, callback)
 - `shared_secret` - shared_secret that you received in enableTwoFactor response
 - `activationCode` - The activation code you received in your SMS
