@@ -21,12 +21,18 @@ Contains our SteamID (as a `SteamID` object) if we're logged in.
 
 # Methods
 
-### Constructor([localAddress])
-- `localAddress` - Optional. The IP address (in `x.x.x.x` format) that will be used for HTTP requests.
+### Constructor([options])
+- `options` - Optional. An object containing zero or more of the following properties:
+    - `request` - An instance of [`request`](https://www.npmjs.com/package/request) v2.x.x which will be used by `SteamCommunity` for its HTTP requests. `SteamCommunity` will create its own if omitted.
+    - `timeout` - The time in milliseconds that `SteamCommunity` will wait for HTTP requests to complete. Defaults to 50000 (50 seconds). Overrides any `timeout` option that was set on the passed-in `request` object.
+    - `userAgent` - The user-agent value that `SteamCommunity` will use for its HTTP requests. Defaults to Chrome v47's user-agent. Overrides any `headers['User-Agent']` option that was set on the passed-in `request` object.
+    - `localAddress` - The local IP address that `SteamCommunity` will use for its HTTP requests. Overrides an `localAddress` option that was set on the passed-in `request` object.
 
-**v3.5.0 or later is required to use the `localAddress` argument.**
+**v3.17.0 or later is required to use the `options` argument.**
 
 Constructs a new instance of SteamCommunity.
+
+*Between v3.5.0 and v3.17.0, the constructor took a single `localAddress` argument. This is still supported, but is deprecated.*
 
 ### login(details, callback)
 - `details` - An object containing our login details (see below)
