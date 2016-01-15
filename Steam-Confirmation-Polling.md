@@ -1,5 +1,7 @@
 As of v3.12.1, `node-steamcommunity` can automatically poll for your account/trade confirmations and emit events when a new one comes in. Use these methods and events on `SteamCommunity` to use this feature.
 
+**Sometimes confirmations can just not appear. See [issue #27](https://github.com/DoctorMcKay/node-steamcommunity/issues/27) for more information. This is a Steam issue and can't be fixed on our end.**
+
 # Methods
 
 ### startConfirmationChecker(pollInterval[, identitySecret])
