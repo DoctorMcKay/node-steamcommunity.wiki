@@ -161,3 +161,44 @@ Kicks a player from the group.
 **v3.5.0 or later is required to use this method.**
 
 Requests a page of group history (visible at https://steamcommunity.com/groups/yourgroup/history).
+
+### getAllAnnouncements([time, ]callback)
+- `time` - Optional. A `Date` object. If specified, only announcements posted after this time are returned.
+- `callback` - Called when requested data is available
+    - `err` - `null` on success, or an `Error` object on failure
+    - `announcements` - An array of announcement objects
+        - `headline` - The announcement's title
+        - `content` - The content of the announcement
+        - `date` - A `Date` object for when this was posted
+        - `author` - The Steam profile name of the author
+        - `aid` - The ID of the announcement
+
+**Non-object method name: `getAllGroupAnnouncements`
+
+**v3.18.0 or later is required to use this method.**
+
+Gets all announcements posted to the group.
+
+### editAnnouncement(announcementID, headline, content[, callback])
+- `announcementID` - The ID of the announcement, as a string
+- `headline` - The new title for the announcement
+- `content` - The new content for the announcement
+- `callback` - Optional. Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**Non-object method name: `editGroupAnnouncement`**
+
+**v3.18.0 or later is required to use this method.**
+
+Edits an announcement in the group.
+
+### deleteAnnouncement(announcementID[, callback])
+- `announcementID` - The ID of the announcement, as a string
+- `callback` - Optional. Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**Non-object method name: `editGroupAnnouncement`**
+
+**v3.18.1 or later is required to use this method.**
+
+Deletes an announcement in the group.
