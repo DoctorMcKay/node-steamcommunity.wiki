@@ -226,8 +226,6 @@ Updates one or more parts of your profile.
     - `comments` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired profile comments privacy state
     - `inventory` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired inventory privacy state
     - `inventoryGifts` - `true` to keep your Steam gift inventory private, `false` otherwise
-    - `tradeConfirmation` - `true` to enable trading confirmations, `false` to disable them (disabling requires confirmation) (this was formerly called `emailConfirmation`; this property name still works but is deprecated)
-    - `marketConfirmation` - `true` to enable market confirmations, `false` to disable them (disabling requires confirmation)
 - `callback` - Optional. Called when the request completes.
     - `err` - An `Error` object on failure, or `null` on success
 
