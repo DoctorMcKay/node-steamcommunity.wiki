@@ -345,3 +345,14 @@ Procedural-style version of [`CConfirmation#getOfferID`](https://github.com/Doct
 **v3.12.1 or later is required to use this method**
 
 Procedural-style version of [`CConfirmation#respond`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation#respondtime-key-accept-callback)
+
+# Events
+
+### sessionExpired
+- `err` - An `Error` object
+
+**v3.19.0 or later is required to use this event**
+
+Emitted when an HTTP request is made which requires a login, and Steam redirects us to the login page (i.e. we aren't logged in). You should re-login when you get this event.
+
+Note that this will be emitted continuously until you log back in. This event being emitted doesn't stop the module from attempting further requests (as a result of method calls, timers, etc) so you should ensure that you limit your logins.
