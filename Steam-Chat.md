@@ -26,7 +26,7 @@ You can only send and receive chat messages if this value is `LoggedOn`.
 
 Starts logging you into web chat. Steam web chat uses long polling so a short `interval` value should be safe. Default is `500`.
 
-Listen for the [`chatLoggedOn`](#chatloggedon) event to know when you're successfully logged on.
+Listen for the [`chatLoggedOn`](#chatloggedon) event to know when you're successfully logged on. Listen for the [`chatLogOnFailed`](#chatlogonfailed) as there may be a fatal error while logging on.
 
 ### chatMessage(recipient, text[, type][, callback])
 - `recipient` - The recipient of our message, as a `SteamID` object or something that can parse into a `SteamID` object (`STEAM_0:0:23071901`, `[U:1:46143802]`, or `76561198006409530` formats)
