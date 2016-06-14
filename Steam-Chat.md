@@ -43,6 +43,14 @@ Logs you off of chat.
 
 # Events
 
+### chatLogOnFailed
+- `err` - An `Error` object
+- `fatal` - `true` if this is a fatal error, `false` if not (will keep trying to connect if not fatal)
+
+**v3.19.10 or later is required to use this event**
+
+Emitted when there's a problem while logging into webchat.
+
 ### chatLoggedOn
 
 Emitted in response to a call to [`chatLogon()`](#chatlogoninterval) when we successfully logged on.
