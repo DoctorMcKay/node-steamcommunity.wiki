@@ -138,6 +138,17 @@ Schedules a new event for the group. `type` can be one of the strings shown belo
 
 Edits an existing Steam group event. Parameters are identical to those in `scheduleEvent`.
 
+### deleteEvent(id[, callback])
+- `id` - The 64-bit numeric ID of the event you want to delete (as a string)
+- `callback` - Optional. Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `deleteGroupEvent`**
+
+**v3.21.0 or later is required to use this method**
+
+Deletes an existing Steam group event.
+
 ### setPlayerOfTheWeek(steamID[, callback])
 - `steamID` - A `SteamID` object representing the group's new Player of the Week
 - `callback` - Called when the request completes
