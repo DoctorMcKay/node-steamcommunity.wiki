@@ -178,3 +178,17 @@ Gets info about what inventories are available to a user. Calling this for your 
 **v3.8.0 or later is required to use this method.**
 
 Gets the contents of a user's inventory.
+
+### getAliases(callback)
+- `callback` - Required. Called when requested data is available.
+    - `err` - `null` on success, an `Error` object on failure
+    - `aliases` - An array of objects for each of the user's 10 most recent name changes (including the current name) containing the following properties:
+        - `newname` - A string containing the user's new name
+        - `timechanged` - A `Date` object for when they adopted this name
+
+**Non-object method name: `getUserAliases`**
+
+**v3.22.0 or later is required to use this method.**
+
+Gets a user's persona name history.
+        - 
