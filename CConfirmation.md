@@ -14,7 +14,7 @@ The key for this confirmation. This is required when confirming or canceling the
 The title of this confirmation.
 
 ### receiving
-A textual description of what you will receive from this confirmation, if this is a trade. Otherwise, an empty string.
+A textual description of what you will receive from this confirmation, if this is a trade. If this is a market listing, then this is a string containing the list price and then the amount you will receive parenthetically. For example: `$115.00 ($100.00)`
 
 ### time
 A textual description of when this confirmation was created.
