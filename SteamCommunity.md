@@ -346,6 +346,26 @@ Procedural-style version of [`CConfirmation#getOfferID`](https://github.com/Doct
 
 Procedural-style version of [`CConfirmation#respond`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation#respondtime-key-accept-callback)
 
+As of v3.23.0, you can supply arrays to `confID` and `confKey` to act on multiple confirmations at once. The arrays should be of the confirmation IDs and confirmation keys you want to act on, in order. For example, if you have two confirmations whose id/key pairs are 12345/55555555 and 12346/56565656, then your input would be:
+
+```js
+community.respondToConfirmation([12345, 12346], ["55555555", "56565656"], time, key, accept, callback);
+```
+
+Note that multi-action works on all confirmation types, including trade sending and trade acceptance. However, because it can take a long time to confirm a trade offer acceptance, you may experience timeouts when multi-acting on many of those confirmations. It might be better for you to just confirm trade acceptances one by one. Multi-confirming offer sending shouldn't be an issue.
+
+### acceptAllConfirmations(time, confKey, allowKey, callback)
+- `time` - Should be a unix timestamp
+- `confKey` - Should be a base64-encoded key for the "conf" tag, generated using the supplied `time`
+- `allowKey` - Should be a base64-encoded key for the "allow" tag, generated using the supplied `time`
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `confs` - An array of the confirmations that were just accepted. May be empty if there were no pending confirmations.
+
+**v2.23.0 or later is required to use this method**
+
+Accept all outstanding confirmations on your account all at once.
+
 # Events
 
 ### sessionExpired
