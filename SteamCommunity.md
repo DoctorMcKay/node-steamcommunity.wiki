@@ -248,14 +248,17 @@ The only supported protocols for URLs are `http://` and `https://`. Any other st
 
 ### getInventoryHistory([options, ]callback)
 - `options` - Optional. An object containing any or all of the following properties:
-    - `page` - The page number of inventory history to retrieve, starting at 1. There are 30 items per page. Defaults to 1.
+	- `direction` - Either the string `past` to get trades that occurred **further in the past** than `startTime`, or `future` to get trades that occurred **closer to the present** than `startTime`. Has no effect if `startTime` is not set. Defaults to `past`.
+    - `startTime` - Either a Unix timestamp or a `Date` object where you want Steam to start displaying trades (see `direction`)
+	- `startTrade` - If `startTime` is set, then start at the trade following the one with this trade ID if it's the first entry (for direction `past`) or last entry (for direction `future`)
     - `resolveVanityURLs` - The inventory history page doesn't give Steam IDs for users who have configured a custom profile URL. If this is specified, then `node-steam-inventoryhistory` will request the XML profile of each unique trader to get their Steam IDs. Defaults to `false`.
 - `callback` - Called when the requested data is available.
     - `err` - An `Error` object on failure, or `null` if success
     - `history` - An object containing the data on the requested history page:
-        - `first` - The index of the first trade on this page, starting from 1, where 1 is the most recent trade we've made. For example, if you request page 3 and there are 30 items per page, this will be 61.
-        - `last` - The index of the last trade on this page.
-        - `totalTrades` - The total number of trades in your history.
+        - `firstTradeTime` - If the first entry in the `trades` array is not your most recently completed trade, then this is a `Date` object containing the first entry's (more precise) timestamp. Not defined otherwise.
+		- `firstTradeID` - If the first entry in the `trades` array is not your most recently completed trade, then this is a string containing the trade ID of the first entry. Not defined otherwise.
+		- `lastTradeTime` - If the last entry in the `trades` array is not your first-ever completed trade, then this is a `Date` object containing the last entry's (more precise) timestamp. Not defined otherwise.
+		- `lastTradeID` - If the last entry in the `trades` array is not your first-ever completed trade, then this is a string containing the trade ID of the last entry. Not defined otherwise.
         - `trades` - An array containing the trades on this page:
             - `onHold` - `true` if this trade is on hold (in escrow), `false` if not
             - `date` - A Date object for the date and time when this trade took place.
@@ -265,11 +268,29 @@ The only supported protocols for URLs are `http://` and `https://`. Any other st
             - `itemsReceived` - An array of [`CEconItem`](CEconItem) items you received.
             - `itemsGiven` - An array of [`CEconItem`](CEconItem) items you lost.
 
-**v3.9.0 or later is required to use this method.**
+**v3.24.0 or later is required to use this method. It was added in v3.9.0 but broken by a Steam backend change until v3.24.0.**
 
-Gets a page of trades from your inventory history. This was originally provided by [`node-steam-inventoryhistory`](https://github.com/DoctorMcKay/node-steam-inventory-history) (now deprecated).
+Gets a page of trades from your inventory history. This was originally provided by [`node-steam-inventoryhistory`](https://github.com/DoctorMcKay/node-steam-inventory-history) (now deprecated and non-functional). There are 30 items per page.
 
-Note that this method may take quite some time to complete since Steam generally takes a while to generate and send the inventory history page.
+As of August 16, 2016, inventory history no longer uses page numbers and instead uses a "cursor" style of pagination. Here's a (high-level overview) how it works:
+
+If you don't provide a `startTime`, then Steam will insert the cursor into the timeline at the present time and read backwards (into the past) for 30 entries.
+
+If you provide a `startTime`, omit `startTrade`, and omit `direction` or provide `past` for `direction`, then Steam will insert the cursor into the timeline *after* (closer to the present)
+the *most-recently-completed* trade which completed at the provided timestamp, and read backwards (into the past) for 30 entries.
+
+If you provide a `startTime` and a `startTrade`, and you omit `direction` or provide `past` for `direction`, then Steam will first (internally) pull a list of all your trades that completed
+at that timestamp. It will then read that list backwards (into the past) until it finds the trade with the provided ID, and then discard that list. If found, it will insert the cursor into
+the timeline *before* (further into the past) the matched trade and read backwards (into the past) for 30 entries. If the trade is not found in the small list, then behavior is identical to
+if `startTrade` was ommitted.
+
+If you provide a `startTime`, omit `startTrade`, and provide `future` for `direction`, then Steam will insert the cursor into the timeline *before* (further into the past) the *first-completed*
+trade which completed at the provided timestamp, and read forwards (closer to the present) for 30 entries.
+
+If you provide a `startTime` and a `startTrade`, and you provide `future` for `direction`, then Steam will first (internally) pull a list of all your trades that completed
+at that timestamp. It will then read that list forwards (toward the present) until it finds the trade with the provided ID, and then discard that list. If found, it will insert the cursor into
+the timeline *after* (closer to the present) the matched trade and read forwards (closer to the present) for 30 entries. If the trade is not found in the small list, then behavior is identical to
+if `startTrade` was ommitted.
 
 ### enableTwoFactor(callback)
 - `callback` - Called when the request completes
