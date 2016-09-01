@@ -259,7 +259,7 @@ The only supported protocols for URLs are `http://` and `https://`. Any other st
 		- `firstTradeID` - If the first entry in the `trades` array is not your most recently completed trade, then this is a string containing the trade ID of the first entry. Not defined otherwise.
 		- `lastTradeTime` - If the last entry in the `trades` array is not your first-ever completed trade, then this is a `Date` object containing the last entry's (more precise) timestamp. Not defined otherwise.
 		- `lastTradeID` - If the last entry in the `trades` array is not your first-ever completed trade, then this is a string containing the trade ID of the last entry. Not defined otherwise.
-        - `trades` - An array containing the trades on this page:
+        - `trades` - An array containing the trades on this page. Regardless of inputs, this array is always sorted with the most-recently-completed trade first, and the completed-longest-ago trade last.
             - `onHold` - `true` if this trade is on hold (in escrow), `false` if not
             - `date` - A Date object for the date and time when this trade took place.
             - `partnerName` - The current profile name of the person you traded with.
