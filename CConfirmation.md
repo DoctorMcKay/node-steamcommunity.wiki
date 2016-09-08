@@ -7,6 +7,16 @@ A class which represents an outstanding confirmation on your account.
 ### id
 The ID of this confirmation. This is not the same as a trade offer ID.
 
+### type
+**v3.25.0 or later is required to use this property**
+
+What type of thing this confirmation wants to confirm. The enum is [available as a property of SteamCommunity](https://github.com/DoctorMcKay/node-steamcommunity/blob/master/index.js#L13-L18).
+
+### creator
+**v3.25.0 or later is required to use this property**
+
+The ID of the thing that created this confirmation (trade offer ID for a trade, market listing ID for a market listing).
+
 ### key
 The key for this confirmation. This is required when confirming or canceling the confirmation. This is not the same as the TOTP confirmation key.
 
@@ -32,6 +42,8 @@ The URL to your trading partner's avatar, if this is a trade. Otherwise, an empt
     - `offerID` - The ID of the trade offer this is confirming, or `null` if not a confirmation for a trade offer
 
 Gets the ID of the trade offer that this confirmation is confirming, if it's for a trade.
+
+Prior to v3.25.0, this makes an HTTP request to Steam. At and after v3.25.0, this simply grabs the `creator` property from the confirmation. It's unnecessary to use this method since v3.25.0, and so it's **deprecated**.
 
 ### respond(time, key, accept, callback)
 - `time` - The Unix timestamp with which the following key was generated
