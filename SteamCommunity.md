@@ -123,7 +123,7 @@ If your account has Family View enabled, calling this will disable it for your c
 
 Gets your account's notifications (the things under the green envelope button on the top-right).
 
-The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `trades`. The values of each property are the number of your notifications of that type.
+The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `trades`, `gameTurns`, `moderatorMessages`, `helpRequestReplies`. The values of each property are the number of your notifications of that type.
 
 ### resetItemNotifications([callback])
 - `callback` - An optional callback to be invoked on completion
