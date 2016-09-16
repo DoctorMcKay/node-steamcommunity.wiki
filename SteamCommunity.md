@@ -123,7 +123,7 @@ If your account has Family View enabled, calling this will disable it for your c
 
 Gets your account's notifications (the things under the green envelope button on the top-right).
 
-The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `trades`, `gameTurns`, `moderatorMessages`, `helpRequestReplies`. The values of each property are the number of your notifications of that type.
+The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `trades`, `gameTurns`, `moderatorMessages`, `helpRequestReplies`, `accountAlerts`. The values of each property are the number of your notifications of that type.
 
 ### resetItemNotifications([callback])
 - `callback` - An optional callback to be invoked on completion
@@ -374,6 +374,18 @@ community.respondToConfirmation([12345, 12346], ["55555555", "56565656"], time, 
 ```
 
 Note that multi-action works on all confirmation types, including trade sending and trade acceptance. However, because it can take a long time to confirm a trade offer acceptance, you may experience timeouts when multi-acting on many of those confirmations. It might be better for you to just confirm trade acceptances one by one. Multi-confirming offer sending shouldn't be an issue.
+
+### acceptConfirmationForObject(identitySecret, objectID, callback)
+- `identitySecret` - Your account's `identity_secret`, as base64, hex, or a `Buffer`
+- `objectID` - The ID of the thing you want to confirm (either a trade offer ID or a market listing ID)
+- `callback` - Called when the task completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.27.0 or later is required to use this method**
+
+This is a convenience method that simply accepts a confirmation for a given object. Under the hood, it grabs the list of confirmations, picks out the correct one, and then accepts it. It tries to avoid re-using the same timestamp for confirmation as a previous call to this method so it should be safe to call this method twice in the same second, assuming Steam doesn't rate-limit the requests to the confirmation list page.
+
+It's recommended that you use this as needed over the automatic confirmation checker so you aren't sending unnecessary requests to Steam, and getting yourself rate-limited.
 
 ### acceptAllConfirmations(time, confKey, allowKey, callback)
 - `time` - Should be a unix timestamp
