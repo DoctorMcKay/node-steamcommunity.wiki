@@ -50,3 +50,10 @@ Emitted when a new confirmation is received. This will be emitted once per confi
 A special property `offerID` will be defined which is the ID of the trade offer that the confirmation is confirming. If this confirmation isn't for an offer, this will be `undefined`. Adding this property requires one request per confirmation to find the offer ID. If you don't need these IDs and you want to save requests, always return an error in the `confKeyNeeded` event when the tag is "details".
 
 This event will be emitted at most once per second. This is to ensure that you don't accidentally generate the same key twice for two confirmations.
+
+### confirmationAccepted
+- `confirmation` - A [`CConfirmation`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/CConfirmation) object
+
+**v3.28.0 or later is required to use this event**
+
+Emitted when the automatic confirmation checker auto-accepts a confirmation with success.
