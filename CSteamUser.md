@@ -175,9 +175,27 @@ Gets info about what inventories are available to a user. Calling this for your 
 
 **Non-object method name: `getUserInventory`**
 
-**v3.8.0 or later is required to use this method.**
+**v3.8.0 or later is required to use this method. THIS METHOD IS DEPRECATED AS OF v3.30.0.**
 
 Gets the contents of a user's inventory.
+
+**This method is deprecated and will be removed in the future. Use `getInventoryContents` instead.**
+
+### getInventoryContents(appID, contextID, tradableOnly, callback)
+- `appID` - The AppID of the app which owns the inventory you want to retrieve
+- `contextID` - The ContextID of the context within the app you want to load
+- `tradableOnly` - `true` to only get tradable items, `false` to get all
+- `callback` - Required. Called when requested data is available.
+    - `err` - `null` on success, an `Error` object on failure
+    - `inventory` - An array containing [`CEconItem`](CEconItem) objects for the user's inventory items
+    - `currency` - An array containing [`CEconItem`](CEconItem) objects for the user's currency items (only used by Spiral Knights to the extent of my knowledge)
+    - `totalItems` - A number containing the total number of items in this contextid
+
+**Non-object method name: `getUserInventoryContents`**
+
+**v3.30.0 or later is required to use this method.**
+
+Gets the contents of a user's inventory. This method uses the newer /inventory/SteamID endpoint, which is less rate-limited than the older, deprecated /profiles/SteamID/inventory/json endpoint. However, the output data is slightly different. The only known difference right now is that `app_data` is not available. You will need to use other means to obtain that data if you need it. Don't rely on the older endpoint and the deprecated `getInventory` method as it will likely be removed in the future.
 
 ### getAliases(callback)
 - `callback` - Required. Called when requested data is available.
