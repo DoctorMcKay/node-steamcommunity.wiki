@@ -53,3 +53,21 @@ Prior to v3.25.0, this makes an HTTP request to Steam. At and after v3.25.0, thi
     - `err` - An `Error` object on failure, or `null` on success
 
 Accept or decline the confirmation.
+
+Example:
+
+```js
+// assume that "confirmation" is a CConfirmation object, and we want to approve it
+// also assume that identitySecret is your account's "identity_secret"
+
+var SteamTotp = require('steam-totp');
+var time = SteamTotp.time();
+var confKey = SteamTotp.getConfirmationKey(identitySecret, time, "allow");
+confirmation.respond(time, confKey, true, function(err) {
+    if (err) {
+        console.log("Cannot accept confirmation: " + err.message);
+    } else {
+        console.log("Confirmation accepted successfully");
+    }
+});
+```
