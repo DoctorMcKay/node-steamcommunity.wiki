@@ -181,10 +181,11 @@ Gets the contents of a user's inventory.
 
 **This method is deprecated and will be removed in the future. Use `getInventoryContents` instead.**
 
-### getInventoryContents(appID, contextID, tradableOnly, callback)
+### getInventoryContents(appID, contextID, tradableOnly, language, callback)
 - `appID` - The AppID of the app which owns the inventory you want to retrieve
 - `contextID` - The ContextID of the context within the app you want to load
 - `tradableOnly` - `true` to only get tradable items, `false` to get all
+- `language` - Optional. The full name of the language you want to get descriptions in, e.g. `english` or `spanish` or `schinese`. Omit for default, which is either English or your Steam language (not sure which)
 - `callback` - Required. Called when requested data is available.
     - `err` - `null` on success, an `Error` object on failure
     - `inventory` - An array containing [`CEconItem`](CEconItem) objects for the user's inventory items
@@ -194,6 +195,7 @@ Gets the contents of a user's inventory.
 **Non-object method name: `getUserInventoryContents`**
 
 **v3.30.0 or later is required to use this method.**
+**v3.31.0 or later is required to use the `language` argument.**
 
 Gets the contents of a user's inventory. This method uses the newer /inventory/SteamID endpoint, which is less rate-limited than the older, deprecated /profiles/SteamID/inventory/json endpoint. However, the output data is slightly different. The only known difference right now is that `app_data` is not available. You will need to use other means to obtain that data if you need it. Don't rely on the older endpoint and the deprecated `getInventory` method as it will likely be removed in the future.
 
