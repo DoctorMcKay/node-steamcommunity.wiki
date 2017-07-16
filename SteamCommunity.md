@@ -59,6 +59,8 @@ The structure of `details` is as follows:
 }
 ```
 
+[Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
+
 ### oAuthLogin(steamguard, oAuthToken, callback)
 - `steamguard` - The `steamguard` value from the callback of `login`
 - `oAuthToken` - The `oAuthToken` value from the callback of `login`
@@ -70,6 +72,8 @@ The structure of `details` is as follows:
 **v3.16.0 or later is required to use this method**
 
 Facilitates passwordless login using details received from a previous `login` request.
+
+[Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
 
 ### loggedIn(callback)
 - `callback` - Called when the result is available. Has three arguments:
@@ -84,7 +88,9 @@ Use this method to check whether or not you're currently logged into Steam and w
 ### setCookies(cookies)
 - `cookies` - An array of cookies (as `name=value` pair strings)
 
-Use this to resume a previous session or to use a session that was negotiated elsewhere (using [node-steam](https://github.com/seishun/node-steam), for instance).
+Use this to resume a previous session or to use a session that was negotiated elsewhere (using [node-steam-user](https://github.com/DoctorMcKay/node-steam-user), for instance).
+
+[Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
 
 ### getWebApiKey(domain, callback)
 - `domain` - A domain name to associate with your key
