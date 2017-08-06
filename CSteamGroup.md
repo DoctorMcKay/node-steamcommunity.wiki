@@ -80,7 +80,7 @@ Steam returns at most 1000 users per page. Therefore, `node-steamcommunity` will
 
 **Non-object method name: `joinGroup`**
 
-Joins a group.
+Joins a group. If the group is restricted, requests to join.
 
 ### leave([callback])
 - `callback` - Called when the request completes
@@ -229,3 +229,37 @@ Edits an announcement in the group.
 **v3.18.1 or later is required to use this method.**
 
 Deletes an announcement in the group.
+
+### getJoinRequests(callback)
+- `callback` - Required. Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+    - `requests` - An array of `SteamID` objects, where each object represents a user who has requested to join the group
+
+**Non-object method name: `getGroupJoinRequests`**
+
+**v3.32.0 or later is required to use this method.**
+
+Gets a listing of everyone who has requested to join this group. Is useless for non-restricted (i.e., public or invite-only) groups.
+
+### respondToJoinRequests(steamIDs, approve[, callback])
+- `steamIDs` - An array of either `SteamID` objects or strings that can parse into `SteamID` objects
+- `approve` - Either `true` to approve joining the group for these users, or `false` to deny it
+- `callback` - Optional. Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**Non-object method name: `respondToGroupJoinRequests`**
+
+**v3.32.0 or later is required to use this method.**
+
+Approves or denies joining the group for specific users who have requested to join. Those users must have an outstanding group-join request, and the group must be restricted.
+
+### respondToAllJoinRequests(approve[, callback])
+- `approve` - Either `true` to approve joining the group for all who have requested it currently, or `false` to deny it
+- `callback` - Optional. Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**Non-object method name: `respondToAllGroupJoinRequests`**
+
+**v3.32.0 or later is required to use this method.**
+
+Approves or denies joining the group for **all** users who currently have outstanding join requests. Useless for non-restricted groups.
