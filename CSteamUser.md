@@ -149,7 +149,7 @@ Attempts to post a comment on the user's profile. Fails if profile is private or
 
 **v3.7.0 or later is required to use this method.**
 
-Attempts to invite the user to a Steam group. Fails if you're not friends with them and the group is too big.
+Attempts to invite the user to a Steam group. Fails if you're not friends with them.
 
 **Use this in accordance with the Steam Subscriber Agreement and don't send unsolicited group invites.**
 
