@@ -139,6 +139,16 @@ The object's properties are `comments`, `items`, `invites`, `gifts`, `chat`, `tr
 
 Loads your inventory page, which resets your new items notification to 0.
 
+### getTradeURL(callback)
+- `callback` - A callback to be invoked on completion
+    - `err` - An `Error` object on failure, `null` on success
+    - `url` - Your full trade URL, e.g. https://steamcommunity.com/tradeoffer/new/?partner=46143802&token=xxxxxxxx
+    - `token` - Just the `token` parameter from your trade URL
+
+**v3.33.0 or later is required to use this method**
+
+Gets your account's trade URL, which can be used by people who aren't your friends on Steam to send you trade offers.
+
 ### getSessionID()
 
 Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
