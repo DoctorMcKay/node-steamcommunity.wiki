@@ -288,6 +288,8 @@ The only supported protocols for URLs are `http://` and `https://`. Any other st
 
 Gets a page of trades from your inventory history. This was originally provided by [`node-steam-inventoryhistory`](https://github.com/DoctorMcKay/node-steam-inventory-history) (now deprecated and non-functional). There are 30 items per page.
 
+**This is deprecated and will be removed in the near future. Use the [GetTradeHistory](https://lab.xpaw.me/steam_api_documentation.html#IEconService_GetTradeHistory_v1) WebAPI method instead.**
+
 As of August 16, 2016, inventory history no longer uses page numbers and instead uses a "cursor" style of pagination. Here's a (high-level overview) how it works:
 
 If you don't provide a `startTime`, then Steam will insert the cursor into the timeline at the present time and read backwards (into the past) for 30 entries.
