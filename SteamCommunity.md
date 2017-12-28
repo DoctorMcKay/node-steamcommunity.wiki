@@ -3,8 +3,8 @@
 You must first instantiate an instance of `node-steamcommunity`. Example:
 
 ```js
-var SteamCommunity = require('steamcommunity');
-var community = new SteamCommunity();
+const SteamCommunity = require('steamcommunity');
+let community = new SteamCommunity();
 ```
 
 # Properties
