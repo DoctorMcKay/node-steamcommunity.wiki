@@ -163,6 +163,8 @@ Invalidates your account's existing trade URL and generates a new token, which i
 
 Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
 
+In reality, a "session ID" is just a CSRF token. The session ID can be anything, as long as when it's required the session ID you submit in your form matches the session ID in your cookies.
+
 ### getSteamUser(id, callback)
 - `id` - Either a `SteamID` object or a user's URL (the part after `/id/`)
 - `callback` - Called when the user's data is loaded and ready
