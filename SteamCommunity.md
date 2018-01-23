@@ -55,7 +55,8 @@ The structure of `details` is as follows:
     "steamguard": "your Steam Guard value", // only required if logging in with a Steam Guard authorization
     "authCode": "your Steam Guard email code", // only required if logging in with a new email auth code
     "twoFactorCode": "your Steam Guard app code", // only required if logging in with a Steam Guard app code
-    "captcha": "value of prompted captcha" // only required if you have been prompted with a CAPTCHA
+    "captcha": "value of prompted captcha", // only required if you have been prompted with a CAPTCHA
+    "disableMobile": false // pass `true` here to have node-steamcommunity not use the mobile login flow. This might help keep your login session alive longer, but you won't get an oAuth token in the login response.
 }
 ```
 
