@@ -263,3 +263,32 @@ Approves or denies joining the group for specific users who have requested to jo
 **v3.32.0 or later is required to use this method.**
 
 Approves or denies joining the group for **all** users who currently have outstanding join requests. Useless for non-restricted groups.
+
+### getAllComments(from, count, callback)
+- `from` - The offset where you want to start. 0 to start with the first (most recent) comment
+- `count` - The number of comments you want to retrieve
+- `callback` - Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+    - `comments` - An array of comments. Each comment is an object containing these properties:
+        - `authorName` - The comment author's persona name
+        - `authorId` - Either the comment author's 64-bit Steam ID, or their vanity URL
+        - `date` - A `Date` object of when this comment was submitted
+        - `commentId` - The ID of this comment
+        - `text` - The HTML content of this comment
+
+**Non-object method name: `getAllGroupComments`
+
+**v3.34.0 or later is required to use this method**
+
+Gets a listing of comments in a Steam group.
+
+### deleteComment(commentID, callback)
+- `commentID` - The ID of the comment you want to delete
+- `callback` - Optional. Called when the request completes.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**Non-object method name: `deleteGroupComment`
+
+**v3.34.0 or later is required to use this method**
+
+Deletes a comment in a Steam group, provided you have permission to do so (i.e. are the author or a group moderator/admin with the appropriate permission).
