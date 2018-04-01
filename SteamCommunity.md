@@ -430,6 +430,55 @@ It's recommended that you use this as needed over the automatic confirmation che
 
 Accept all outstanding confirmations on your account all at once.
 
+### getGemValue(appid, assetid, callback)
+- `appid` - The AppID of the game to which the item in question belongs
+- `assetid` - The AssetID of the item in question
+- `callback` - A function to be called when the requested data is available
+    - `err` - An `Error` object on failure, or `null` on success
+    - `res` - An object containing these properties:
+        - `promptTitle` - A string containing the title which goes in the prompt shown in the Steam UI, e.g. "Turn <item name> into gems?"
+        - `gemValue` - How many gems you'd get if you gemified this item
+
+**v3.35.0 or later is required to use this method**
+
+Use this method to see how many gems you'd get if you gemified a Steam Community item. Note that the AppID you need to provide is the AppID of the game to which the item belongs, not 753 (which is the AppID to which Steam Community items actually belong).
+
+### turnItemIntoGems(appid, assetid, expectedGemsValue, callback)
+- `appid` - The AppID of the game to which the item in question belongs
+- `assetid` - The AssetID of the item in question
+- `expectedGemsValue` - How many gems you should get for this item (from `getGemValue`)
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `res` - An object containing these properties:
+        - `gemsReceived` - How many gems you got for this item
+        - `totalGems` - How many gems you have now
+
+**v3.35.0 or later is required to use this method**
+
+Gemify a Steam Community item.
+
+### getGiftDetails(giftID, callback)
+- `giftID` - A string containing the assetid of the gift in your inventory
+- `callback` - A function to be called when the requested data is available
+    - `err` - An `Error` object on failure, or `null` on success
+    - `res` - An object containing these properties:
+        - `giftName` - The name of this gift
+        - `packageID` - The ID of the Steam package that you'll be granted if you redeem this gift
+        - `owned` - A bool indicating whether your account already owns this package (if true, you can't redeem it because you own it already)
+
+**v3.35.0 or later is required to use this method**
+
+Get details about a gift in your Steam Gifts inventory.
+
+### redeemGift(giftID, callback)
+- `giftID` - A string containing the assetid of the gift in your inventory
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.35.0 or later is required to use this method**
+
+Redeem a gift in your Steam Gifts inventory and add it to your library.
+
 # Events
 
 ### sessionExpired
