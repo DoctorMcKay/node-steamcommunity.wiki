@@ -211,4 +211,14 @@ Gets the contents of a user's inventory. This method uses the newer /inventory/S
 **v3.22.0 or later is required to use this method.**
 
 Gets a user's persona name history.
-        - 
+
+### getProfileBackground(callback)
+- `callback` - Required. Called when requested data is available.
+    - `err` - `null` on success, an `Error` object on failure
+    - `backgroundUrl` - A string containing the user's profile background URL. `null` if they have no custom background.
+
+**Non-object method name: `getUserProfileBackground`**
+
+**v3.37.0 or later is required to use this method.**
+
+Gets the URL to the custom profile background for a user. If they have no custom background set, the URL is returned as `null`. If their profile is private, an error will be returned informing you of this.
