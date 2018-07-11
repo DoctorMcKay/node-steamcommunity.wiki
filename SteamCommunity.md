@@ -277,6 +277,27 @@ Replaces your current avatar image with a new one. `format` is required if `imag
 
 The only supported protocols for URLs are `http://` and `https://`. Any other string will be treated as a local path.
 
+### postProfileStatus(statusText[, options], callback)
+- `statusText` - A string containing your new status update's content (can contain BBCode and emoticons)
+- `options` - Optional. Can be omitted if no options are desired. An object containing zero or more of the following properties:
+    - `appID` - An integer appID if you want this status update to be tagged with a specific game
+- `callback` - Required. Called when request completes.
+    - `err` - `null` on success, an `Error` object on failure
+    - `postID` - The ID of this new post
+
+**v3.37.0 or later is required to use this method.**
+
+Posts a status update to your profile feed.
+
+### deleteProfileStatus(postID[, callback])
+- `postID` - The ID of the post you want to delete
+- `callback` - Optional. Called when request completes.
+    - `err` - `null` on success, an `Error` object on failure
+
+**v3.37.0 or later is required to use this method.**
+
+Removes a status update from your profile feed.
+
 ### getInventoryHistory([options, ]callback)
 - `options` - Optional. An object containing any or all of the following properties:
 	- `direction` - Either the string `past` to get trades that occurred **further in the past** than `startTime`, or `future` to get trades that occurred **closer to the present** than `startTime`. Has no effect if `startTime` is not set. Defaults to `past`.
@@ -323,7 +344,7 @@ trade which completed at the provided timestamp, and read forwards (closer to th
 If you provide a `startTime` and a `startTrade`, and you provide `future` for `direction`, then Steam will first (internally) pull a list of all your trades that completed
 at that timestamp. It will then read that list forwards (toward the present) until it finds the trade with the provided ID, and then discard that list. If found, it will insert the cursor into
 the timeline *after* (closer to the present) the matched trade and read forwards (closer to the present) for 30 entries. If the trade is not found in the small list, then behavior is identical to
-if `startTrade` was ommitted.
+if `startTrade` was omitted.
 
 ### enableTwoFactor(callback)
 - `callback` - Called when the request completes
