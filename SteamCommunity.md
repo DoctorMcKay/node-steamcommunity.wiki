@@ -258,6 +258,7 @@ Updates one or more parts of your profile.
     - `gameDetails` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired privacy level required to view games you own and what game you're currently playing
     - `playtime` - `true` to keep your game playtime private, `false` otherwise
 - `callback` - Optional. Called when the request completes.
+    - `friendsList` - A value from [`SteamCommunity.PrivacyState`](https://github.com/DoctorMcKay/node-steamcommunity/blob/v3.2.1/components/profile.js#L5-L9) for your desired privacy level required to view your friends list
     - `err` - An `Error` object on failure, or `null` on success
 
 **v3.36.0 or later is required to use this method.**  
