@@ -1,5 +1,7 @@
 As of v2.2.0, `node-steamcommunity` allows you to use Steam Chat via Steam's web chat service. Chat is accessed through properties, methods, and events on your `SteamCommunity` object.
 
+**WEBCHAT VIA NODE-STEAMCOMMUNITY IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE.** Steam's new webchat goes through the CM servers, so you should use [node-steam-user](https://www.npmjs.com/package/steam-user) instead.
+
 # Properties
 
 ### chatState
