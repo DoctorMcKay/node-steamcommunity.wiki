@@ -110,7 +110,32 @@ Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), a
 
 **v3.10.0 or later is required to use this method**
 
-Gets an oauth access token for those WebAPI methods that need one.
+**THIS METHOD IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE.**
+
+Gets an oauth access token for those WebAPI methods that need one. **This only works if you logged in via node-steamcommunity and you didn't disable mobile login. Thus, you should just use the token returned in the callback to `login`.**
+
+### getClientLogonToken(callback)
+- `callback` - A function to be called once the token is obtained
+    - `err` - If an error occurred, this is an `Error` object
+    - `details` - An object containing these properties:
+        - `steamID` - Your account's SteamID, as a `SteamID` object
+        - `accountName` - Your account's logon name
+        - `webLogonToken` - Your logon token
+
+**v3.39.0 or later is required to use this method**
+
+Retrieves a token that can be used to log on via [`node-steam-user`](https://www.npmjs.com/package/steam-user). `node-steam-user` v4.3.0 or later is required to use a web logon token. The `details` object contains all the properties needed to log onto `node-steam-user`, so you could just do something like this:
+
+```js
+let user = new SteamUser();
+community.getClientLogonToken((err, details) => {
+    if (err) {
+        handleErrorSomehow(err);
+    } else {
+        user.logOn(details);
+    }
+});
+```
 
 ### parentalUnlock(pin[, callback])
 - `pin` - Your 4-digit Family View PIN
