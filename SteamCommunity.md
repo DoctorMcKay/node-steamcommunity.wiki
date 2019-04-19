@@ -93,6 +93,12 @@ Use this to resume a previous session or to use a session that was negotiated el
 
 [Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
 
+### getSessionID()
+
+Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
+
+In reality, a "session ID" is just a CSRF token. The session ID can be anything, as long as when it's required the session ID you submit in your form matches the session ID in your cookies.
+
 ### getWebApiKey(domain, callback)
 - `domain` - A domain name to associate with your key
 - `callback` - A function to be called once the key is obtained
@@ -185,11 +191,13 @@ Gets your account's trade URL, which can be used by people who aren't your frien
 
 Invalidates your account's existing trade URL and generates a new token, which is returned in the callback.
 
-### getSessionID()
+### clearPersonaNameHistory([callback])
+- `callback` - An optional callback to be invoked on completion
+    - `err` - An `Error` object on failure, or `null` on success
 
-Returns the session ID of your current session, or generates a new one if you don't have a session yet. You probably won't need to use this.
+**v3.40.0 or later is required to use this method**
 
-In reality, a "session ID" is just a CSRF token. The session ID can be anything, as long as when it's required the session ID you submit in your form matches the session ID in your cookies.
+Clears your Steam profile name history.
 
 ### getSteamUser(id, callback)
 - `id` - Either a `SteamID` object or a user's URL (the part after `/id/`)
