@@ -4,7 +4,7 @@ As of v3.12.1, `node-steamcommunity` can automatically poll for your account/tra
 
 # THIS IS DEPRECATED
 
-**The confirmation checker is deprecated and may be removed in a future release.** It is **highly recommended** that you use [`acceptConfirmationForObject`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/SteamCommunity#acceptconfirmationforobjectidentitysecret-objectid-callback) instead as needed. This will prevent you from getting rate-limited by Steam as heavily, will reduce load on Steam servers, and is generally just more reliable.
+**The confirmation checker is deprecated and will be removed in a future release.** It is **highly recommended** that you use [`acceptConfirmationForObject`](https://github.com/DoctorMcKay/node-steamcommunity/wiki/SteamCommunity#acceptconfirmationforobjectidentitysecret-objectid-callback) instead as needed. This will prevent you from getting rate-limited by Steam as heavily, will reduce load on Steam servers, and is generally just more reliable.
 
 **NO SUPPORT WILL BE PROVIDED** for applications which use the confirmation checker.
 
