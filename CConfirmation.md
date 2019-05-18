@@ -30,7 +30,7 @@ A textual description of what you will receive from this confirmation, if this i
 A textual description of when this confirmation was created.
 
 ### icon
-The URL to your trading partner's avatar, if this is a trade. Otherwise, an empty string.
+The URL to your trading partner's avatar, if this is a trade. The URL to the image of the item, if this is a market listing. Otherwise, an empty string.
 
 # Methods
 
