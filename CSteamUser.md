@@ -222,3 +222,15 @@ Gets a user's persona name history.
 **v3.37.0 or later is required to use this method.**
 
 Gets the URL to the custom profile background for a user. If they have no custom background set, the URL is returned as `null`. If their profile is private, an error will be returned informing you of this.
+
+### sendImage(imageContentsBuffer[, options], callback)
+- `imageContentsBuffer` - The content of the image you wish to send, as a `Buffer`
+- `options` - Optional. An object with zero or more of these properties:
+    - `spoiler` - true to mark this as a spoiler (default false)
+- `callback` - Required. Called when the request completes
+    - `err` - `null` on success, an `Error` object on failure
+    - `imageUrl` - The URL to the uploaded image
+
+**v3.41.0 or later is required to use this method.**
+
+Uploads an image to Steam and automatically sends it to a user over Steam chat as an embed.
