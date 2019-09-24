@@ -231,6 +231,8 @@ Gets the URL to the custom profile background for a user. If they have no custom
     - `err` - `null` on success, an `Error` object on failure
     - `imageUrl` - The URL to the uploaded image
 
+**Non-object method name: `sendImageToUser`**
+
 **v3.41.0 or later is required to use this method.**
 
 Uploads an image to Steam and automatically sends it to a user over Steam chat as an embed.
