@@ -197,7 +197,7 @@ Invalidates your account's existing trade URL and generates a new token, which i
 
 **v3.40.0 or later is required to use this method**
 
-Clears your Steam profile name history.
+Clears your Steam profile name history (aliases).
 
 ### getSteamUser(id, callback)
 - `id` - Either a `SteamID` object or a user's URL (the part after `/id/`)
