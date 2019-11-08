@@ -90,9 +90,10 @@ Joins a group. If the group is restricted, requests to join.
 
 Leaves a group.
 
-### postAnnouncement(headline, content[, callback])
+### postAnnouncement(headline, content[, hidden][, callback])
 - `headline` - The title of the announcement
 - `content` - What the announcement says
+- `hidden` - Optional. `true` to post this as a hidden announcement. Default `false`.
 - `callback` - Called when the request completes
     - `err` - `null` on success, an `Error` object on failure
 
