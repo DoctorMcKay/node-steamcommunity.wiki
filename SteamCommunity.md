@@ -272,15 +272,17 @@ If your Steam account is new and your profile isn't set up yet, you can call thi
     - `state` - A state code, like `FL`, or empty string to remove it
     - `city` - A numeric city code, or empty string to remove it
     - `customURL` - Your new profile custom URL
-    - `background` - The assetid of an owned profile background which you want to equip, or empty string to remove it
-    - `featuredBadge` - The ID of your new featured badge, or empty string to remove it. Currently game badges aren't supported, only badges whose pages end in `/badge/<id>`
-    - `primaryGroup` - A `SteamID` object for your new primary Steam group, or a string which can parse into a `SteamID`
+    - ~~`background`~~ - The assetid of an owned profile background which you want to equip, or empty string to remove it
+    - ~~`featuredBadge`~~ - The ID of your new featured badge, or empty string to remove it. Currently game badges aren't supported, only badges whose pages end in `/badge/<id>`
+    - ~~`primaryGroup`~~ - A `SteamID` object for your new primary Steam group, or a string which can parse into a `SteamID`
 - `callback` - Optional. Called when the request completes.
     - `err` - An `Error` object on failure, or `null` on success
 
 **v3.2.0 or later is required to use this method.**
 
 Updates one or more parts of your profile.
+
+`background`, `featuredBadge`, and `primaryGroup` don't work at the moment.
 
 ### profileSettings(settings[, callback])
 - `settings` - An object containing one or more of the following properties
