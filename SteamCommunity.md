@@ -540,6 +540,30 @@ Use this method to see how many gems you'd get if you gemified a Steam Community
 
 Gemify a Steam Community item.
 
+### packGemSacks(assetid, desiredSackCount, callback)
+- `assetid` - ID of gem stack you want to pack into sacks
+- `desiredSackCount` - How many sacks you want. You must have at least this amount * 1000 gems in the stack you're packing
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.42.0 or later is required to use this method**
+
+Packs some gems into sacks. If you have multiple gem stacks in your inventory, this can only be used
+to pack one stack at a time. If you have multiple sack stacks in your inventory, there is no way
+to specify which stack the newly-acquired stacks should be added to.
+
+### unpackGemSacks(assetid, sacksToUnpack, callback)
+- `assetid` - ID of sack stack you want to unpack (say that 5 times fast)
+- `sacksToUnpack` - How many sacks in the stack you want to unpack
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.42.0 or later is required to use this method**
+
+Unpacks some sacks of gems. You will receive 1000 gems for eaach sack you unpack. If you have multiple
+gem stacks in your inventory, there is no way to specify which stack newly-acquired gems should be
+added to.
+
 ### openBoosterPack(appid, assetid, callback)
 - `appid` - The AppID of the game to which the booster pack in question belongs
 - `assetid` - The AssetID of the booster pack in question
