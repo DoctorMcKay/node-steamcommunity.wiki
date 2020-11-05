@@ -549,7 +549,7 @@ Gemify a Steam Community item.
 
 **v3.41.5 or later is required to use this method**
 
-Unpacks a booster pack in your inventory. The format of the `items` array is documented in pull request #250.
+Unpacks a booster pack in your inventory. The format of the `items` array is documented in pull request [#250](https://github.com/DoctorMcKay/node-steamcommunity/pull/250).
 
 ### getGiftDetails(giftID, callback)
 - `giftID` - A string containing the assetid of the gift in your inventory
