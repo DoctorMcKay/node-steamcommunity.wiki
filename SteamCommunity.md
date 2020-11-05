@@ -540,6 +540,17 @@ Use this method to see how many gems you'd get if you gemified a Steam Community
 
 Gemify a Steam Community item.
 
+### openBoosterPack(appid, assetid, callback)
+- `appid` - The AppID of the game to which the booster pack in question belongs
+- `assetid` - The AssetID of the booster pack in question
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure or `null` on success
+    - `items` - An array containing information on the opened cardsAn array containing information on the opened cards
+
+**v3.41.5 or later is required to use this method**
+
+Unpacks a booster pack in your inventory. The format of the `items` array is documented in pull request #250.
+
 ### getGiftDetails(giftID, callback)
 - `giftID` - A string containing the assetid of the gift in your inventory
 - `callback` - A function to be called when the requested data is available
