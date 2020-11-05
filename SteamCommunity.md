@@ -401,7 +401,29 @@ Properties of note in the `response` object:
 - `identity_secret` - This is your secret that's used for confirming trades.
 - `revocation_code` - You will need this in the future to disable two-factor authentication.
 
-**NOTE:** If you didn't login directly through `node-steamcommunity` (that is, you used `setCookies` instead of `login`), there is a chance that Steam will deny access to this method. This is because some accounts (we don't know why) are being denied access to web chat, despite being unlimited. The WebAPI request to enable 2FA requires an oAuth token, which is either accessible via mobile login or via webchat. If you're receiving an access denied error, either use `login` directly with your account name/password/Steam Guard code, or use `node-steam-user`'s 2FA methods.
+**NOTE:** If you didn't login directly through `node-steamcommunity` (that is, you used `setCookies` instead of `login`), **this will not work** unless you assign a valid OAuth token to the `oAuthToken` property of `node-steamcommunity`. For example:
+
+```js
+let community = new SteamCommunity();
+community.login({
+    accountName: 'test',
+    password: '******'
+}, (err, sessionID, cookies, steamGuard, oauthToken) => {
+    if (err) {
+        throw err;
+    }
+
+    require('fs').writeFileSync('auth.json', JSON.stringify({cookies, oauthToken}));
+});
+```
+
+later...
+
+```js
+let auth = require('./auth.json');
+community.setCookies(auth.cookies);
+community.oAuthToken = auth.oauthToken;
+```
 
 ### finalizeTwoFactor(shared_secret, activationCode, callback)
 - `shared_secret` - shared_secret that you received in enableTwoFactor response
@@ -423,6 +445,8 @@ Finishes the process of enabling TOTP two-factor authentication for your account
 **v3.10.0 or later is required to use this method**
 
 Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
+
+**NOTE:** The same login caveats apply here as apply to `enableTwoFactor`.
 
 ### getConfirmations(time, key, callback)
 - `time` - The Unix timestamp with which the following key was generated
