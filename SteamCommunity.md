@@ -597,6 +597,24 @@ Get details about a gift in your Steam Gifts inventory.
 
 Redeem a gift in your Steam Gifts inventory and add it to your library.
 
+### removePackage(packageID, callback)
+- `packageID` - The ID of the package you want to remove from your library
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.43.0 or later is required to use this method**
+
+Removes a license from your account. The help site claims this is "permanent", but it can be undone via a call to `restorePackage`.
+
+### restorePackage(packageID, callback)
+- `packageID` - The ID of the package you want to restore to your library
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**v3.43.0 or later is required to use this method**
+
+Restores a previously removed license (via `removePackage`) to your account.
+
 # Events
 
 ### sessionExpired
