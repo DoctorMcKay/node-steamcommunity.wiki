@@ -615,6 +615,22 @@ Removes a license from your account. The help site claims this is "permanent", b
 
 Restores a previously removed license (via `removePackage`) to your account.
 
+### getFriendsList(callback)
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `users` - An object whose keys are 64-bit SteamIDs, and values are [`EFriendRelationship`](https://github.com/DoctorMcKay/node-steamcommunity/blob/master/resources/EFriendRelationship.js) values
+
+**v3.43.0 or later is required to use this method**
+
+Retrieves a list of your friend relationships. Includes friends, invited friends, users who invited us to be friends, and blocked users.
+
+You shouldn't compare values with numbers directly. You can access `EFriendRelationship` like so:
+
+```js
+const SteamCommunity = require('steamcommunity');
+const EFriendRelationship = SteamCommunity.EFriendRelationship;
+```
+
 # Events
 
 ### sessionExpired
