@@ -8,7 +8,7 @@ As of v3.7.0, if you don't want to bother with setting up a `CSteamUser` object,
 var SteamCommunity = require('steamcommunity');
 var community = new SteamCommunity();
 
-community.addFriend("[U:1:46143802]", function(err) {
+community.getUserComments("[U:1:46143802]", function(err, comments, totalCount) {
     /* do something... */
 });
 ```
