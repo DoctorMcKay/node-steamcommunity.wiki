@@ -236,3 +236,38 @@ Gets the URL to the custom profile background for a user. If they have no custom
 **v3.41.0 or later is required to use this method.**
 
 Uploads an image to Steam and automatically sends it to a user over Steam chat as an embed.
+
+### getUserComments([options, ]callback)
+- `options` - Optional. An object containing zero or more of these properties:
+    - `start` - The offset of the first comment you want to retrieve (default 0)
+    - `count` - How many comments you want to retrieve
+- `callback` - Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `comments` - An array containing objects representing the comments
+        - `id` - The ID of the comment
+        - `author`
+            - `steamID` - A `SteamID` object
+            - `name` - The commenter's name
+            - `avatar` - A URL to the commenter's avatar
+            - `state` - offline/online/in-game
+        - `date` - A `Date` object
+        - `text` - The text of the comment. May contain special characters like newlines or tabs
+        - `html` - The rendered HTML of the comment
+    - `totalCount` - The total number of comments on this profile
+
+**Non-object method name: `getUserComments`**
+
+**v3.43.1 or later is required to use this method**
+
+Gets comments from a user's Steam profile.
+
+### deleteComment(commentID[, callback])
+- `commentID` - The ID of the comment you want to delete
+- `callback` - Optional. Called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+
+**Non-object method name: `deleteUserComment`**
+
+**v3.43.0 or later is required to use this method**
+
+Deletes a comment from a user's profile. Must be your own profile, or your own comment on someone else's profile.
