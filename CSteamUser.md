@@ -237,7 +237,7 @@ Gets the URL to the custom profile background for a user. If they have no custom
 
 Uploads an image to Steam and automatically sends it to a user over Steam chat as an embed.
 
-### getUserComments([options, ]callback)
+### getComments([options, ]callback)
 - `options` - Optional. An object containing zero or more of these properties:
     - `start` - The offset of the first comment you want to retrieve (default 0)
     - `count` - How many comments you want to retrieve
