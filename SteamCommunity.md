@@ -575,6 +575,58 @@ added to.
 
 Unpacks a booster pack in your inventory. The format of the `items` array is documented in pull request [#250](https://github.com/DoctorMcKay/node-steamcommunity/pull/250).
 
+### getBoosterPackCatalog(callback)
+- `callback` - A function to be called when the requested data is available
+    - `err` - An `Error` object on failure, or `null` on success
+    - `res` - An object containing these properties:
+        - `totalGems` - How many gems you have in total
+        - `tradableGems` How many of your gems are tradable
+        - `untradableGems` - How many of your gems are untradable
+        - `catalog` - An object where keys are appids and values are objects with this structure:
+            - `appid`
+            - `name` - Name of the app
+            - `series` - Card series (always 1)
+            - `price` - Price of a booster pack in gems
+            - `unavailable` - `true` if you cannot currently create this booster pack
+            - `availableAtTime` - A `Date` property indicating when this pack becomes available to you, or `null` if not applicable
+
+**v3.44.0 or later is required to use this method**
+
+Retrieves the catalog of which booster packs are available to you to create using `createBoosterPack`.
+You can only create one booster pack for each app you own daily.
+
+### createBoosterPack(appid, useUntradableGems, callback)
+- `appid` - The app you want to create a booster pack for
+- `useUntradableGems` - Pass `true` if you want to use your untradable gems and create an untradable pack (default `false`)
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `res` - An object containing these properties:
+        - `totalGems` - How many gems you have now after creating this pack
+        - `tradableGems` - How many of your gems are tradable
+        - `untradableGems` - How many of your gems are untradable
+        - `resultItem` - An object with this structure:
+            - `communityitemid` - The ID of the new item in your Steam Community inventory (appid 753 contextid 6)
+            - `appid` - The appid of the game to which this booster pack belongs
+            - `item_type`
+            - `purchaseid`
+            - `success`
+            - `rwgrsn`
+
+**v3.44.0 or later is required to use this method**
+
+Creates a booster pack by spending gems from your inventory. You can only create one booster pack for each game you own
+per day. If you try to create a second booster pack for a game within a day, you will get back error 84 (RateLimitExceeded).
+
+If you pass `true` for `useUntradableGems`, then Steam will preferentially spend your untradable gems. If you don't have
+enough untradable gems to create the desired pack, then Steam will take however many extra gems are needed from your
+tradable balance. If any untradable gems are used to create a pack, then the resulting pack will inherit the most
+restrictive trading restriction from the spent gems.
+
+You can pass `true` to `useUntradableGems` even if you don't have any untradable gems. In this case, Steam will simply
+spend from your tradable gems and the resulting pack will be tradable. If you pass `false` or omit this parameter, then
+Steam will only spend from your tradable gems and will fail with error 78 (ValueOutOfRange) if you don't have enough
+tradable gems to pay for this pack.
+
 ### getGiftDetails(giftID, callback)
 - `giftID` - A string containing the assetid of the gift in your inventory
 - `callback` - A function to be called when the requested data is available
