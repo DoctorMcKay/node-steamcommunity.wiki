@@ -38,8 +38,9 @@ If this is a commodity, the value of the highest buy order for this item, in cen
 
 # Methods
 
-### updatePrice([callback])
-- `callback` - Optional. Fired when the data is updated.
+### updatePrice(currency, callback)
+- `currency` - The Steam currency code you want prices in (e.g. 1 for USD)
+- `callback` - Fired when the data is updated.
     - `err` - `null` on success, an `Error` object on failure
 
 If this is a commodity item, you can call this to fetch the latest prices. If not a commodity, this will throw an `Error`. Once complete, `quantity`, `lowestPrice`, `buyQuantity`, and `highestBuyOrder` will be updated.
