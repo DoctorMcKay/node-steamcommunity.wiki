@@ -24,10 +24,20 @@ The key for this confirmation. This is required when confirming or canceling the
 The title of this confirmation.
 
 ### receiving
-A textual description of what you will receive from this confirmation, if this is a trade. If this is a market listing, then this is a string containing the list price and then the amount you will receive parenthetically. For example: `$115.00 ($100.00)`
+A textual description of what you will receive from this confirmation, if this is a trade. If this is a market listing, then this is empty.
+
+### sending
+**v3.45.1 or later is required to use this property**
+
+A textual description of what you will lose from this confirmation, if this is a trade. If this is a market listing, then this is a string containing the name of the item you're listing on the market.
 
 ### time
 A textual description of when this confirmation was created.
+
+### timestamp
+**v3.45.2 or later is required to use this property**
+
+A `Date` object of when this confirmation was created.
 
 ### icon
 The URL to your trading partner's avatar, if this is a trade. The URL to the image of the item, if this is a market listing. Otherwise, an empty string.
