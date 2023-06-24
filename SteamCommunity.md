@@ -691,6 +691,16 @@ const SteamCommunity = require('steamcommunity');
 const EFriendRelationship = SteamCommunity.EFriendRelationship;
 ```
 
+### getSteamSharedFile(sharedFileId, callback)
+- `sharedFileId` - The ID of a shared file you want to retrieve
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `sharedFile` - A [`CSteamSharedFile`](CSteamSharedFile) object on success
+
+**v3.46.0 or later is required to use this method**
+
+Retrieves details about a shared file (artwork/screenshot/guide), given the shared file's ID.
+
 # Events
 
 ### sessionExpired
