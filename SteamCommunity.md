@@ -701,6 +701,24 @@ const EFriendRelationship = SteamCommunity.EFriendRelationship;
 
 Retrieves details about a shared file (artwork/screenshot/guide), given the shared file's ID.
 
+### followCurator(curatorId[, callback])
+- `curatorId` - ID of the curator you want to follow (this is not a SteamID)
+- `callback` - Optional.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**v3.47.0 or later is required to use this method**
+
+Adds a Steam curator to your followed list.
+
+### unfollowCurator(curatorId[, callback])
+- `curatorId` - ID of the curator you want to unfollow (this is not a SteamID)
+- `callback` - Optional.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**v3.47.0 or later is required to use this method**
+
+Removes a Steam curator from your followed list.
+
 # Events
 
 ### sessionExpired

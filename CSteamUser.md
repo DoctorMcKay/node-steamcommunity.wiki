@@ -271,3 +271,23 @@ Gets comments from a user's Steam profile.
 **v3.43.0 or later is required to use this method**
 
 Deletes a comment from a user's profile. Must be your own profile, or your own comment on someone else's profile.
+
+### follow([callback])
+- `callback` - Optional.
+    - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `followUser`**
+
+**v3.47.0 or later is required to use this method.**
+
+Follows the user and their workshop.
+
+### unfollow([callback])
+- `callback` - Optional.
+    - `err` - `null` on success, an `Error` object on failure
+
+**Non-object method name: `unfollowUser`**
+
+**v3.47.0 or later is required to use this method.**
+
+Unfollows the user and their workshop.
