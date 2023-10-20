@@ -71,10 +71,10 @@ The structure of `details` is as follows:
 As of v3.44.4, the value of `disableMobile` is true by default. Previously, it was false by default.
 
 If `disableMobile` is false, then steamcommunity will log on to Steam as if it were the Steam mobile app, rather than
-as if it were a web browser. The only significant implication is that logging on as a Steam mobile app was required to
-obtain an `oAuthToken`, which was required for enabling/disabling 2FA and for old webchat, but Steam no longer issues these.
+as if it were a web browser. The only significant implication is that logging on as a Steam mobile app will automatically
+obtain a mobile app access token, which is required to enable or disable 2FA.
 
-Use [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken) (added in v3.45.0) if you need to enable or disable 2FA.
+You can also use [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken) (added in v3.45.0) if you need to enable or disable 2FA.
 
 [Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
 
