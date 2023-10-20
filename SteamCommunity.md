@@ -40,10 +40,9 @@ Constructs a new instance of SteamCommunity.
     - `err` - If an error occurred, this is an `Error` object. Some common failures:
         - `SteamGuard` - If your login failed due to Steam Guard, the `message` property will be `SteamGuard` and there will be an `emaildomain` property. Login again and provide the email code as `authCode` to the `details` object.
         - `SteamGuardMobile` - If your login failed due to Steam Guard and the user has app-based authentication enabled, the `message` property will be `SteamGuardMobile`. Login again and provide the app code as `twoFactorCode` to the `details` object.
-        - `CAPTCHA` - If your login failed due to a CAPTCHA being needed, the `message` property will be `CAPTCHA` and there will be a `captchaurl` property. Login again and provide the CAPTCHA solution as `captcha` to the `details` object.
     - `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
     - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
-    - `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
+    - `steamguard` - (Does not work anymore, see below) If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
     - `oAuthToken` - Always null. Steam no longer issues these tokens.
 
 The structure of `details` is as follows:
@@ -52,13 +51,20 @@ The structure of `details` is as follows:
 {
     accountName: 'your Steam account name',
     password: 'your Steam password',
-    steamguard: 'your Steam Guard value', // only required if logging in with a Steam Guard authorization
+    steamguard: 'your Steam Guard value', // only required if logging in with a Steam Guard authorization (does not work anymore, see below)
     authCode: 'your Steam Guard email code', // only required if logging in with a new email auth code
     twoFactorCode: 'your Steam Guard app code', // only required if logging in with a Steam Guard app code
-    captcha: 'value of prompted captcha', // only required if you have been prompted with a CAPTCHA
     disableMobile: true // see below
 }
 ```
+
+**Note:** During Tuesday maintenance on 2023-10-17, Valve seemingly removed the old login mechanism used by node-steamcommunity. The [steam-session](https://www.npmjs.com/package/steam-session) module exists to interact with the new login mechanism. As a consequence of this removal, the `login()` method still reports success but you don't actually get a session cookie.
+
+[v3.47.1](https://github.com/DoctorMcKay/node-steamcommunity/releases/tag/v3.47.1) updates node-steamcommunity to use steam-session internally for the `login()` method, but there are a few considerations:
+
+- steam-session requires Node.js v12.22.0 or later. node-steamcommunity still officially supports Node.js v4.0.0 and later, but you cannot use `login()` if using Node.js <12.22.0.
+- The architecture of steam-session is incompatible with the request module. Consequently, if you pass a custom `request` instance to SteamCommunity, you cannot use `login()`.
+- The architecture of steam-session is incompatible with node-steamcommunity's previous Steam Guard handling scheme. Consequently, you will no longer get a `steamguard` value when using `login()`.
 
 #### disableMobile
 
