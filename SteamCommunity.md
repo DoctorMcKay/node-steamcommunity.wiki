@@ -420,9 +420,10 @@ if `startTrade` was omitted.
 
 **v3.11.0 or later is required to use this method**
 
-Starts the process to turn on TOTP for your account. You must have a phone number already linked with and verified on your account.
+Starts the process to turn on TOTP for your account.
 
-You'll be sent an SMS with an activation code that you'll need to provide to `finalizeTwoFactor`.
+If you have a phone number linked with your account, then you'll be sent an SMS with an activation code. Otherwise,
+you'll receive the activation code by email. You'll need to provide the activation code to `finalizeTwoFactor`.
 
 **You should save the entire `response` object somewhere secure.** You can use `JSON.stringify` on it safely.
 
@@ -433,7 +434,9 @@ Properties of note in the `response` object:
 - `revocation_code` - You will need this in the future to disable two-factor authentication.
 
 **IMPORTANT NOTE:** Before using this method, you need a valid mobile app access token set on your SteamCommunity object.
-You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken).
+You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken). If you're using
+SteamCommunity's login method without passing true for `disableMobile`, then you already have a mobile app access token
+available and set on your SteamCommunity object.
 
 ### finalizeTwoFactor(sharedSecret, activationCode, callback)
 - `sharedSecret` - shared_secret that you received in enableTwoFactor response
@@ -443,12 +446,15 @@ You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstoke
 
 **v3.11.0 or later is required to use this method**
 
-Finishes the process of enabling TOTP two-factor authentication for your account. You can use [`steam-totp`](https://www.npmjs.com/package/steam-totp) in the future when logging on to get a code.
+Finishes the process of enabling TOTP two-factor authentication for your account. You can use
+[`steam-totp`](https://www.npmjs.com/package/steam-totp) in the future when logging on to get a code.
 
 **If TOTP two-factor authentication is enabled, a code will be required *on every login*.**
 
 **IMPORTANT NOTE:** Before using this method, you need a valid mobile app access token set on your SteamCommunity object.
-You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken).
+You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken). If you're using
+SteamCommunity's login method without passing true for `disableMobile`, then you already have a mobile app access token
+available and set on your SteamCommunity object.
 
 ### disableTwoFactor(revocationCode, callback)
 - `revocationCode` - Your two-factor revocation code, which has the format `Rxxxxx`, where `x` is a number
@@ -457,10 +463,13 @@ You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstoke
 
 **v3.10.0 or later is required to use this method**
 
-Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
+Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the
+support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
 
 **IMPORTANT NOTE:** Before using this method, you need a valid mobile app access token set on your SteamCommunity object.
-You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken).
+You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken). If you're using
+SteamCommunity's login method without passing true for `disableMobile`, then you already have a mobile app access token
+available and set on your SteamCommunity object.
 
 ### getConfirmations(time, key, callback)
 - `time` - The Unix timestamp with which the following key was generated
