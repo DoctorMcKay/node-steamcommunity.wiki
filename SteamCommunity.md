@@ -40,10 +40,9 @@ Constructs a new instance of SteamCommunity.
     - `err` - If an error occurred, this is an `Error` object. Some common failures:
         - `SteamGuard` - If your login failed due to Steam Guard, the `message` property will be `SteamGuard` and there will be an `emaildomain` property. Login again and provide the email code as `authCode` to the `details` object.
         - `SteamGuardMobile` - If your login failed due to Steam Guard and the user has app-based authentication enabled, the `message` property will be `SteamGuardMobile`. Login again and provide the app code as `twoFactorCode` to the `details` object.
-        - `CAPTCHA` - If your login failed due to a CAPTCHA being needed, the `message` property will be `CAPTCHA` and there will be a `captchaurl` property. Login again and provide the CAPTCHA solution as `captcha` to the `details` object.
     - `sessionID` - Your session ID value. If you're using an external library, it'll know what to do with this. Otherwise, you can ignore it.
     - `cookies` - An array containing your cookies. If you're using an external library, you'll need these. Otherwise, you can ignore them.
-    - `steamguard` - If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
+    - `steamguard` - (Does not work anymore, see below) If your account is protected by Steam Guard, this is a string which can be passed to `login` as the `steamguard` property of `details`. You should treat it as an opaque string, but currently it's `YourSteamID||YourCookieValue`. You can pull `YourCookieValue` from the value of the `steamMachineAuthYourSteamID` cookie on an authorized browser if you wish.
     - `oAuthToken` - Always null. Steam no longer issues these tokens.
 
 The structure of `details` is as follows:
@@ -52,23 +51,30 @@ The structure of `details` is as follows:
 {
     accountName: 'your Steam account name',
     password: 'your Steam password',
-    steamguard: 'your Steam Guard value', // only required if logging in with a Steam Guard authorization
+    steamguard: 'your Steam Guard value', // only required if logging in with a Steam Guard authorization (does not work anymore, see below)
     authCode: 'your Steam Guard email code', // only required if logging in with a new email auth code
     twoFactorCode: 'your Steam Guard app code', // only required if logging in with a Steam Guard app code
-    captcha: 'value of prompted captcha', // only required if you have been prompted with a CAPTCHA
     disableMobile: true // see below
 }
 ```
+
+**Note:** During Tuesday maintenance on 2023-10-17, Valve seemingly removed the old login mechanism used by node-steamcommunity. The [steam-session](https://www.npmjs.com/package/steam-session) module exists to interact with the new login mechanism. As a consequence of this removal, the `login()` method still reports success but you don't actually get a session cookie.
+
+[v3.47.1](https://github.com/DoctorMcKay/node-steamcommunity/releases/tag/v3.47.1) updates node-steamcommunity to use steam-session internally for the `login()` method, but there are a few considerations:
+
+- steam-session requires Node.js v12.22.0 or later. node-steamcommunity still officially supports Node.js v4.0.0 and later, but you cannot use `login()` if using Node.js <12.22.0.
+- The architecture of steam-session is incompatible with the request module. Consequently, if you pass a custom `request` instance to SteamCommunity, you cannot use `login()`.
+- The architecture of steam-session is incompatible with node-steamcommunity's previous Steam Guard handling scheme. Consequently, you will no longer get a `steamguard` value when using `login()`.
 
 #### disableMobile
 
 As of v3.44.4, the value of `disableMobile` is true by default. Previously, it was false by default.
 
 If `disableMobile` is false, then steamcommunity will log on to Steam as if it were the Steam mobile app, rather than
-as if it were a web browser. The only significant implication is that logging on as a Steam mobile app was required to
-obtain an `oAuthToken`, which was required for enabling/disabling 2FA and for old webchat, but Steam no longer issues these.
+as if it were a web browser. The only significant implication is that logging on as a Steam mobile app will automatically
+obtain a mobile app access token, which is required to enable or disable 2FA.
 
-Use [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken) (added in v3.45.0) if you need to enable or disable 2FA.
+You can also use [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken) (added in v3.45.0) if you need to enable or disable 2FA.
 
 [Read more about how cookies work and interact with other modules.](https://dev.doctormckay.com/topic/365-cookies/#user-cookieusage)
 
@@ -481,9 +487,10 @@ if `startTrade` was omitted.
 
 **v3.11.0 or later is required to use this method**
 
-Starts the process to turn on TOTP for your account. You must have a phone number already linked with and verified on your account.
+Starts the process to turn on TOTP for your account.
 
-You'll be sent an SMS with an activation code that you'll need to provide to `finalizeTwoFactor`.
+If you have a phone number linked with your account, then you'll be sent an SMS with an activation code. Otherwise,
+you'll receive the activation code by email. You'll need to provide the activation code to `finalizeTwoFactor`.
 
 **You should save the entire `response` object somewhere secure.** You can use `JSON.stringify` on it safely.
 
@@ -494,7 +501,9 @@ Properties of note in the `response` object:
 - `revocation_code` - You will need this in the future to disable two-factor authentication.
 
 **IMPORTANT NOTE:** Before using this method, you need a valid mobile app access token set on your SteamCommunity object.
-You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken).
+You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken). If you're using
+SteamCommunity's login method without passing true for `disableMobile`, then you already have a mobile app access token
+available and set on your SteamCommunity object.
 
 ### finalizeTwoFactor(sharedSecret, activationCode, callback)
 - `sharedSecret` - shared_secret that you received in enableTwoFactor response
@@ -504,12 +513,15 @@ You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstoke
 
 **v3.11.0 or later is required to use this method**
 
-Finishes the process of enabling TOTP two-factor authentication for your account. You can use [`steam-totp`](https://www.npmjs.com/package/steam-totp) in the future when logging on to get a code.
+Finishes the process of enabling TOTP two-factor authentication for your account. You can use
+[`steam-totp`](https://www.npmjs.com/package/steam-totp) in the future when logging on to get a code.
 
 **If TOTP two-factor authentication is enabled, a code will be required *on every login*.**
 
 **IMPORTANT NOTE:** Before using this method, you need a valid mobile app access token set on your SteamCommunity object.
-You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken).
+You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken). If you're using
+SteamCommunity's login method without passing true for `disableMobile`, then you already have a mobile app access token
+available and set on your SteamCommunity object.
 
 ### disableTwoFactor(revocationCode, callback)
 - `revocationCode` - Your two-factor revocation code, which has the format `Rxxxxx`, where `x` is a number
@@ -518,10 +530,13 @@ You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstoke
 
 **v3.10.0 or later is required to use this method**
 
-Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
+Disables two-factor authentication on your account given a revocation code. Unlike the revocation procedure on the
+support site, this will not invalidate all your account's outstanding Steam Guard authorizations.
 
 **IMPORTANT NOTE:** Before using this method, you need a valid mobile app access token set on your SteamCommunity object.
-You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken).
+You can do this by calling [`setMobileAppAccessToken()`](#setmobileappaccesstokenaccesstoken). If you're using
+SteamCommunity's login method without passing true for `disableMobile`, then you already have a mobile app access token
+available and set on your SteamCommunity object.
 
 ### getConfirmations(time, key, callback)
 - `time` - The Unix timestamp with which the following key was generated
@@ -767,6 +782,24 @@ const EFriendRelationship = SteamCommunity.EFriendRelationship;
 **v3.46.0 or later is required to use this method**
 
 Retrieves details about a shared file (artwork/screenshot/guide), given the shared file's ID.
+
+### followCurator(curatorId[, callback])
+- `curatorId` - ID of the curator you want to follow (this is not a SteamID)
+- `callback` - Optional.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**v3.47.0 or later is required to use this method**
+
+Adds a Steam curator to your followed list.
+
+### unfollowCurator(curatorId[, callback])
+- `curatorId` - ID of the curator you want to unfollow (this is not a SteamID)
+- `callback` - Optional.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**v3.47.0 or later is required to use this method**
+
+Removes a Steam curator from your followed list.
 
 # Events
 
