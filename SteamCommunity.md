@@ -111,15 +111,82 @@ Returns the session ID of your current session, or generates a new one if you do
 
 In reality, a "session ID" is just a CSRF token. The session ID can be anything, as long as when it's required the session ID you submit in your form matches the session ID in your cookies.
 
-### getWebApiKey(domain, callback)
-- `domain` - A domain name to associate with your key
+### getWebApiKey(callback)
 - `callback` - A function to be called once the key is obtained
     - `err` - If an error occurred, this is an `Error` object. The `message` property will be `Access Denied` if you attempt to retrieve an API key on a limited account.
     - `key` - Your API key on success
 
 **v1.0.3 or later required to use this method**
 
-Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), and registers one if needed. Usage of this method constitutes agreement to the [Steam Web API terms of use](https://steamcommunity.com/dev/apiterms).
+Retrieves your account's [Web API key](https://steamcommunity.com/dev/apikey), provided that you already have one created.
+If you haven't created an API key yet, use [`createWebApiKey()`](#createwebapikeyoptions-callback).
+
+Note: Prior to v3.48.0, this method also attempted to register an API key. A backend change in Steam broke the route
+used by this method to register a key (see [issue #328](https://github.com/DoctorMcKay/node-steamcommunity/issues/328)).
+It is also now required to accept a mobile confirmation to create an API key. Use [`createWebApiKey()`](#createwebapikeyoptions-callback)
+to create an API key now. This method still works to retrieve your already-existing API key.
+
+If you use this method without having first created an API key, an error will be returned instead.
+
+### createWebApiKey(options, callback)
+- `options` - An object containing options for this request
+    - `domain` - Required. A string containing a domain name to link with this API key. You can use `'localhost'` if you
+      don't have a domain.
+    - `identitySecret` - Optional. If you include your account's identity_secret, then node-steamcommunity will
+      internally take care of accepting the confirmation, and you won't need to make a second call to `createWebApiKey()`.
+    - `requestID` - Optional. A string containing the ID of an outstanding API key creation request. This should be
+      omitted the first time you call `createWebApiKey()` to create a new session. You probably don't need to worry
+      about this value at all because the full options object is provided for you to send in your finalize request
+      (see below).
+- `callback` - A function to be called when the request completes
+    - `err` - An `Error` object on failure, or `null` on success
+    - `result` - An object containing these properties:
+        - `confirmationRequired` - `true` if you need to accept a mobile confirmation, or `false` if not
+        - `apiKey` - If creating your API key has succeeded, this is a string containing your new API key
+        - `finalizeOptions` - If `confirmationRequired` is true, then this is an object containing the options you should
+          pass to `createWebApiKey()` after you have accepted your mobile confirmation.
+
+**v3.48.0 or later is required to use this method**
+
+Creates a new Web API key for your account. Your account must be eligible for an API key, and must have a Steam Guard
+Mobile Authenticator. If you call this without having a Mobile Authenticator, you will get back error
+[`NoMobileDevice`](https://steamerrors.com/92).
+
+**Usage of this method constitutes agreement to the [Steam Web API Terms of Use](https://steamcommunity.com/dev/apiterms).**
+
+If you call this while already having an API key, then a new API key will be generated, both keys be associated with
+your account, and both keys will continue working. Revoking the first key on the
+[API key page](https://steamcommunity.com/dev/apikey) will invalidate the first, and the second key will then
+appear on that page. Valve may fix this at any time, so this behavior should not be relied upon.
+
+Creating a Web API key requires accepting a mobile confirmation. The first time you call `createWebApiKey()`, the result
+object will look like this:
+
+```json
+{
+    "confirmationRequired": true,
+    "finalizeOptions": {
+        "domain": "localhost",
+        "requestID": "12345678901234567890"
+    }
+}
+```
+
+After you get this response, you should accept the mobile confirmation using [`getConfirmations()`](#getconfirmationstime-key-callback)
+and [`respondToConfirmation()`](#respondtoconfirmationconfid-confkey-time-key-accept-callback). You can also accept with
+[`acceptConfirmationForObject()`](#acceptconfirmationforobjectidentitysecret-objectid-callback), using the `requestID`
+in `finalizeOptions` as the object ID. Once you've accepted the confirmation, call `createWebApiKey()` again, using the
+returned `finalizeOptions` for the `options` parameter.  The returned result will then look like this:
+
+```json
+{
+    "confirmationRequired": false,
+    "apiKey": "FF52510D0C788E397D0F87BA5E6B5F39"
+}
+```
+
+Alternatively, you can pass your account's identity_secret in `options`, and node-steamcommunity will accept the
+confirmation internally. In this case, the returned result will directly include your API key, as above.
 
 ### getWebApiOauthToken(callback)
 - `callback` - A function to be called once the token is obtained
