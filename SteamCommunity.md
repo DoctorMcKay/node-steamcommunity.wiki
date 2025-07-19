@@ -801,6 +801,16 @@ Adds a Steam curator to your followed list.
 
 Removes a Steam curator from your followed list.
 
+### acknowledgeTradeProtection([callback])
+- `callback` - Optional.
+    - `err` - `null` on success, or an `Error` object on failure
+
+**v3.49.0 or later is required to use this method**
+
+Acknowledges the trade protection alert that you get when first confirming an outgoing trade offer or viewing an incoming
+trade offer that is affected by [trade protection](https://help.steampowered.com/en/faqs/view/365F-4BEE-2AE2-7BDD).
+This only needs to be done once per account, but you can't send, accept, or confirm affected trades until you do this.
+
 # Events
 
 ### sessionExpired
