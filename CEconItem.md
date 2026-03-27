@@ -70,6 +70,9 @@ An array of objects containing the item's inventory tags.
 ### app_data
 Not always present. An object containing arbitrary data as reported by the game's item server.
 
+### asset_properties
+An array of objects containing the item's asset properties. These are not always present, and their contents are entirely arbitrary and up to the game.
+
 # Methods
 
 ### getImageURL()
